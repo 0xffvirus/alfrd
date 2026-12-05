@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import re
 import zipfile
 from datetime import date, datetime
@@ -71,6 +72,36 @@ def read_bank(path: Path, root: Path, prefix: str) -> list[dict]:
             "source": _src(path, root, n),
         })
     return out
+
+
+def read_open_banking(path: Path, root: Path, prefix: str) -> list[dict]:
+    """One record per transaction in a UK Open Banking export (JSON). Row = position in the file."""
+    out = []
+    for n, t in enumerate(json.loads(_text(path))["Data"]["Transaction"], start=1):
+        amount = money(t["Amount"]["Amount"])
+        when = datetime.fromisoformat(t["BookingDateTime"]).date()
+        out.append({
+            "id": f"{prefix}-bank-{_key(path)}-{n:04d}",
+            "bank_id": t.get("TransactionId", ""),
+            "date": when,
+            "type": (t.get("ProprietaryBankTransactionCode") or {}).get("Code", ""),
+            "description": t.get("TransactionInformation", "").strip(),
+            "amount": amount if t["CreditDebitIndicator"] == "Credit" else -amount,
+            "balance": money(((t.get("Balance") or {}).get("Amount") or {}).get("Amount", "")),
+            "currency": t["Amount"].get("Currency", "GBP"),
+            "booked": t.get("Status") == "Booked",
+            "mcc": (t.get("MerchantDetails") or {}).get("MerchantCategoryCode"),
+            "source": _src(path, root, n),
+        })
+    return out
+
+
+def account_holder(path: Path) -> str:
+    """The name on the account, from an Open Banking accounts export. Empty if not readable."""
+    try:
+        return json.loads(_text(path))["Data"]["Account"][0]["Account"][0]["Name"]
+    except (OSError, ValueError, KeyError, IndexError):
+        return ""
 
 
 def read_stripe_payouts(path: Path, root: Path, prefix: str) -> list[dict]:

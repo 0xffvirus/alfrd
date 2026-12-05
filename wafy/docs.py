@@ -17,7 +17,7 @@ from pathlib import Path
 CACHE = Path("out/.cache")
 _missing: set[str] = set()
 ATTACH = Path("out/attachments")
-AMOUNT = re.compile(r"-?£\s?([\d,]+\.\d{2})")
+AMOUNT = re.compile(r"-?([£$])\s?([\d,]+\.\d{2})")
 DATE = re.compile(r"\b(\d{2}/\d{2}/\d{4})\b")
 ATTACH_TYPES = ((b"%PDF", ".pdf"), (b"\xff\xd8\xff", ".jpg"), (b"\x89PNG\r\n\x1a\n", ".png"))
 
@@ -61,23 +61,24 @@ def rel(path: Path, root: Path) -> str:
 
 
 def _fields(text: str) -> dict:
-    """Merchant, date and total of a document's text. Fields it cannot read stay None."""
+    """Merchant, date, total and currency of a document's text. Fields it cannot read stay None."""
     lines = [l.strip() for l in text.splitlines() if l.strip()]
-    merchant = lines[0] if lines else None
+    merchant = re.split(r"\s{3,}", lines[0])[0] if lines else None  # drop a right-hand title such as "RECEIPT"
     d = next((_date(m.group(1)) for l in lines for m in [DATE.search(l)] if m and _date(m.group(1))), None)
-    total = None
+    total, currency = None, "GBP"
     for l in lines:
         if re.match(r"(?i)^(total|paid)\b", l):
             m = AMOUNT.search(l)
             if m:
-                total = Decimal(m.group(1).replace(",", ""))
-    return {"merchant": merchant, "date": d, "total": total}
+                total = Decimal(m.group(2).replace(",", ""))
+                currency = "USD" if m.group(1) == "$" else "GBP"
+    return {"merchant": merchant, "date": d, "total": total, "currency": currency}
 
 
 def read_receipt(path: Path, root: Path) -> dict:
     """Merchant, date and total of one receipt. Fields it cannot read stay None."""
     text = text_of(path)
-    return {"file": rel(path, root), **_fields(text),
+    return {"file": rel(path, root), **_fields(text), "sha1": hashlib.sha1(path.read_bytes()).hexdigest(),
             "kind": "photo" if path.suffix.lower() in (".jpg", ".jpeg", ".png") else "pdf", "text": text}
 
 
@@ -116,7 +117,7 @@ def read_eml_documents(path: Path, root: Path, out_dir: Path = ATTACH) -> tuple[
             continue
         if not text.strip():
             skipped.append({"file": rel(path, root), "attachment": name, "reason": "no readable text"})
-        out.append({"file": rel(path, root), "attachment": name, **_fields(text),
+        out.append({"file": rel(path, root), "attachment": name, **_fields(text), "sha1": hashlib.sha1(payload).hexdigest(),
                     "kind": "photo" if kind in (".jpg", ".png") else "pdf", "text": text, "sender": sender})
     return out, skipped
 
@@ -133,6 +134,35 @@ def read_card_statement(path: Path, root: Path) -> list[dict]:
                 "id": f"card-{path.stem[-10:].replace('-', '')}-p{page_no}l{line_no}",
                 "date": _date(m.group(1)), "description": m.group(2).strip(),
                 "amount": Decimal(m.group(4).replace(",", "")), "account": "Business credit card ending 5678",
+                "source": {"file": rel(path, root), "page": page_no, "line": line_no},
+            })
+    return out
+
+
+def read_usd_statement(path: Path, root: Path) -> list[dict]:
+    """Lines of a USD account statement PDF, each with its page and line.
+
+    Money out or in is decided by the running balance, not by column position.
+    `amount` is signed like a bank record: money in is positive.
+    """
+    out, balance = [], None
+    for page_no, page in enumerate(text_of(path).split("\f"), start=1):
+        for line_no, line in enumerate(page.splitlines(), start=1):
+            m = re.match(r"^\s*(\d{2}/\d{2}/\d{4})\s+(.+?)\s+((?:\$[\d,]+\.\d{2}\s+)?)\$([\d,]+\.\d{2})\s*$", line)
+            if not m or not _date(m.group(1)):
+                continue
+            new = Decimal(m.group(4).replace(",", ""))
+            if not m.group(3).strip() or balance is None:  # opening balance: no movement
+                balance = new
+                continue
+            moved = Decimal(m.group(3).strip().lstrip("$").replace(",", ""))
+            signed = moved if new - balance == moved else -moved
+            balance = new
+            ref = re.search(r"\(([A-Z0-9-]+)", m.group(2))
+            out.append({
+                "id": f"usd-{_date(m.group(1)):%Y%m}-p{page_no}l{line_no}",
+                "date": _date(m.group(1)), "description": m.group(2).strip(), "ref": ref.group(1) if ref else None,
+                "amount": signed, "balance": new, "currency": "USD", "account": "USD account",
                 "source": {"file": rel(path, root), "page": page_no, "line": line_no},
             })
     return out

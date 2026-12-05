@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import html
 import math
+import re
 from decimal import Decimal
 
 from . import chase
@@ -33,7 +34,7 @@ body{background:var(--color-canvas)}
 .bar .sp{flex:1}
 .bar a.more{font-size:14px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:var(--radius-pill);border:1px solid var(--color-border);background:var(--color-surface);transition:box-shadow var(--dur-hover) var(--ease)}
 .bar a.more:hover{box-shadow:var(--shadow-control)}
-.shell{display:grid;grid-template-columns:264px minmax(0,1fr);gap:40px;align-items:start}
+.shell{display:block;max-width:860px;margin:0 auto}
 .rail{position:sticky;top:92px;display:flex;flex-direction:column;gap:4px}
 .rail h2{margin:0 0 8px 12px}
 .rail a{display:block;padding:12px 14px;border-radius:16px;text-decoration:none;transition:background var(--dur-state) var(--ease)}
@@ -184,12 +185,32 @@ details.fold[open]>summary::after{transform:rotate(225deg)}
   .act button{flex:1}.act .sp{display:none}
 }
 .badge{font-size:11px;font-weight:600;padding:2px 9px;border-radius:var(--radius-pill);border:1px solid currentColor;text-transform:capitalize;margin-left:8px;white-space:nowrap}
-.s-conflict{color:#b42318}.s-unverified,.s-proposed{color:#b54708}.s-answered,.s-acknowledged{color:#175cd3}.s-open{color:#475467}.s-cleared{color:#067647}
+.s-conflict{color:#b42318}.s-unverified,.s-proposed,.s-needs_fiona{color:#b54708}.s-answered,.s-acknowledged{color:#175cd3}.s-open,.s-still_open{color:#475467}.s-cleared{color:#067647}
 details.edit{margin:10px 0}details.edit summary{cursor:pointer;font-size:13px;opacity:.8}details.edit textarea{width:100%;margin:8px 0;font:inherit;padding:8px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}
 button.reject{color:#b42318;border-color:#b42318}
 ol.qs{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}ol.qs li{display:flex;justify-content:space-between;gap:12px;font-size:13px}
 a.qlink{color:inherit;text-decoration:underline dotted;cursor:pointer}a.qlink:hover{text-decoration:underline}
+details.pf{display:block}details.pf .rows small,details.pf .atts small{width:auto;text-align:left}details.pf .said,details.pf .hold,details.pf .atts{margin:10px 0}
 details.pf>summary{cursor:pointer;display:flex;gap:12px;align-items:baseline;list-style:none}details.pf[open]{background:rgba(0,0,0,.03);border-radius:10px;padding:6px 8px}
+.gap{display:flex;gap:12px;align-items:flex-start;background:var(--color-proved-soft);border-radius:var(--radius-card);padding:16px 20px;margin:22px 0 0}
+.gap .tick{font-size:22px;color:var(--color-proved);margin-top:2px}.gap .tick path{animation:none}
+.gap>div{flex:1;min-width:0}.gap b{display:block;font-size:17px;letter-spacing:-.01em}.gap small{display:block;color:var(--color-text-secondary);font-size:13.5px;margin-top:4px}
+.rchip{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:500;padding:3px 10px;border-radius:var(--radius-pill);background:var(--color-surface-subtle);color:var(--color-text-secondary);margin:0 0 12px 6px;white-space:nowrap}
+.rchip b{color:var(--color-text);font-weight:600}
+.line .rchip{margin:0}
+.bank{margin-top:14px;padding:16px 18px;border-radius:16px;background:var(--color-proved-soft);border:1px solid var(--color-proved)}
+.bank h3{margin:0 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--color-proved);font-weight:600}
+.bank p{margin:0 0 4px;font-weight:600;font-size:16px}
+.bank .rows{border-top-color:var(--color-border)}
+.bank .rows a{font-weight:600}
+.hold{margin:14px 0 0;padding:10px 14px;border-radius:var(--radius-small);background:var(--color-error-soft);color:var(--color-error);font-weight:600;font-size:14px}
+.hold.soft{background:var(--color-ask-soft);color:var(--color-ask-strong)}
+.uk{margin:14px 0 0;padding:10px 14px;border-radius:var(--radius-small);background:var(--color-surface-subtle);font-size:14px}
+.uk b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-secondary)}
+.atts{margin-top:14px}.atts .prog{font-weight:600;margin:0 0 2px}
+.atts .rows .v small{display:block;color:var(--color-text-secondary);font-size:12.5px}
+.stt{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-text-secondary);border:1px solid var(--color-border)}
+.readonly{color:var(--color-text-secondary);font-size:14px;margin:14px 0 0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 """.replace("__SPRING__", SPRING)
 
@@ -205,7 +226,7 @@ document.querySelectorAll('form.decide').forEach(f => f.addEventListener('submit
   post(f, [['action', b.value]]).then(() => {
     card.classList.add('gone');
     const seal = document.createElement('div'); seal.className = 'seal';
-    seal.innerHTML = b.value === 'accept' ? tick + '<span>Signed off by you</span>' : b.value === 'edit' ? tick + '<span>Edit saved</span>' : b.value === 'reject' ? "<i class='dot'></i><span>Rejected</span>" : "<i class='dot'></i><span>Wafy will ask the client</span>";
+    seal.innerHTML = b.value === 'accept' ? tick + '<span>Signed off by you</span>' : b.value === 'edit' ? tick + '<span>Edit saved</span>' : b.value === 'reject' ? "<i class='dot'></i><span>Rejected</span>" : b.value === 'take on' ? tick + '<span>Taken on by you. Wafy accepted nothing on its own.</span>' : b.value === 'decline' ? "<i class='dot'></i><span>Declined by you</span>" : "<i class='dot'></i><span>Wafy will ask the client</span>";
     card.append(seal);
     if (presence) presence.state = 'recorded';
     sessionStorage.setItem('wafy-y', scrollY);
@@ -215,7 +236,6 @@ document.querySelectorAll('form.decide').forEach(f => f.addEventListener('submit
 function openProof(){const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if(!t) return;
   t.closest('details.fold')?.setAttribute('open',''); if(t.matches('details')) t.open = true; t.scrollIntoView({behavior:'smooth', block:'center'});}
 addEventListener('hashchange', openProof); openProof();
-document.querySelector('.rail a[aria-current]')?.scrollIntoView({block:'nearest', inline:'center'});
 const flow = document.querySelector('.flow');
 if (flow) {
   const lis = [...flow.querySelectorAll('li')], say = flow.querySelector('.say'), track = flow.querySelector('.track');
@@ -276,7 +296,81 @@ def short(text: str, n: int = 150) -> str:
 
 
 def money(i: dict) -> str:
-    return chase.gbp(Decimal(str(i["amount"]))) if i["amount"] is not None else ""
+    return chase.gbp(Decimal(str(i["amount"]))) if i.get("amount") is not None else ""
+
+
+MINE = ("conflict", "unverified", "answered", "proposed", "needs_fiona")
+WAITING = ("open", "acknowledged", "still_open")
+DONE = ("cleared", "accepted")
+RULES = {"R1": "money in, no invoice", "R2": "invoice past due", "R3": "personal-looking spend", "R4": "no receipt"}
+UK_NOTE = ('Only costs "wholly and exclusively" for the business are allowable. '
+           "Groceries, takeaways and gym are normally personal.")
+ATT = {"matched": ("proved", "Matched to the penny"), "duplicate": ("error", "Duplicate"),
+       "unmatched": ("open", "No bank line matches"), "unreadable": ("ask", "Could not be read")}
+
+
+def is_assistant(r: dict) -> bool:
+    return "assistant" in r.get("who", "").lower()
+
+
+def rule_chip(i: dict) -> str:
+    """Which gap rule found this item, and whether Wafy found it on its own."""
+    rule = i.get("rule")
+    if not rule:
+        return ""
+    found = " · found by Wafy" if i.get("found_by_wafy") else ""
+    return f"<span class='rchip' title='Gap rule that found this item'><b>{e(rule)}</b>{e(RULES.get(rule, 'gap rule'))}{found}</span>"
+
+
+def ev_row(x: dict, raw_link, k: str = "Bank") -> str:
+    name = x.get("file", "").split("/")[-1]
+    link = raw_link(x, f"Open {name}, {x['where']}" if x.get("where") else "Open the source") if x.get("file") else ""
+    return f"<div><span class='k'>{e(k)}</span><span class='v'>{e(x.get('label', ''))}</span>{link}</div>"
+
+
+def bank_block(i: dict, raw_link) -> str:
+    """The bank evidence behind a conflict, on the card itself, each row opening its source."""
+    ev = i.get("bank_evidence") or []
+    if not ev and not i.get("bank_supports"):
+        return ""
+    return ("<section class='bank'><h3>What the bank shows</h3>"
+            + (f"<p>{e(i['bank_supports'])}</p>" if i.get("bank_supports") else "")
+            + (f"<div class='rows'>{''.join(ev_row(x, raw_link) for x in ev)}</div>" if ev else "") + "</section>")
+
+
+def attachments_block(i: dict, raw_link) -> str:
+    """Each attached document, what code made of it, and the bank line it proves."""
+    atts = i.get("attachments") or []
+    pr = i.get("progress") or {}
+    if not atts and not pr:
+        return ""
+    h = ["<section class='atts'>"]
+    if pr:
+        h.append(f"<p class='prog'><span class='proved'>{pr.get('matched', 0)} of {pr.get('of', len(atts))}</span> receipts proved to the penny</p>"
+                 "<p class='fine'>Checked by code: a receipt counts only when its total equals a bank line exactly. The rest stays open.</p>")
+    rows = []
+    for a in atts:
+        cls, label = ATT.get(a.get("status"), ("open", str(a.get("status") or "not checked")))
+        total = a.get("total")
+        try:
+            cur = str(a.get("currency") or "GBP").upper()
+            sign = {"GBP": "£", "USD": "$", "EUR": "€"}.get(cur, cur + " ")
+            total = f"{sign}{Decimal(str(total)):,.2f}" if total is not None else "total not read"
+        except Exception:
+            total = str(total)
+        dup = a.get("duplicate_of")
+        line = a.get("line")
+        src = a.get("source") or {}
+        link = (raw_link(line, "Open the bank line") if line and line.get("file")
+                else raw_link(src, "Open the email") if src.get("file") else "")
+        rows.append(f"<div><span class='k'><span class='pill {cls}'>{e(label)}</span></span><span class='v'>{e(str(a.get('name', '')))}"
+                    f" · {e(str(a.get('merchant') or 'merchant not read'))} · {e(total)}"
+                    + (f"<small>{e(line.get('label', ''))}</small>" if line else "")
+                    + (f"<small>Same document as {e(str(dup).split('/')[-1])}, already on file. Not counted twice.</small>" if dup else "")
+                    + f"</span>{link}</div>")
+    if rows:
+        h.append(f"<details class='ev' open><summary>{len(atts)} attachments checked</summary><div class='rows att'>{''.join(rows)}</div></details>")
+    return "".join(h) + "</section>"
 
 
 def meter(done: int, mine: int, waiting: int) -> str:
@@ -288,16 +382,19 @@ def meter(done: int, mine: int, waiting: int) -> str:
 def quote_of(r: dict, n: int = 170) -> str:
     who = r["who"].split("<")[0].strip()
     ok = r.get("verified_sender")
+    tag = ("" if ok else " · <span class='who-not'>AI assistant, unverified</span>" if is_assistant(r)
+           else " · <span class='who-not'>not the client</span>")
+    by = r.get("transcribed_by")
+    stt = (f" <span class='stt'>Transcribed by {e('ElevenLabs' if 'elevenlabs' in by.lower() else by)}</span>" if by else "")
     return (f"<figure class='{'' if ok else 'not'}'><blockquote>“{e(short(r.get('quote') or r['text'], n))}”</blockquote>"
-            f"<figcaption><b>{e(who)}</b>· {e(r['channel'])} · {r['when']:%d %b}"
-            + ("" if ok else " · <span class='who-not'>not the client</span>") + "</figcaption></figure>")
+            f"<figcaption><b>{e(who)}</b>· {e(r['channel'])} · {r['when']:%d %b}{tag}{stt}</figcaption></figure>")
 
 
 def flow(c: dict, first: str, mine: int) -> str:
     """What Wafy did for this client, in the order it did it. Every number is counted from the run."""
     items = c["items"]
     lines, matched = c["cover"]["lines"], c["cover"]["with_document"]
-    extra = sum(1 for i in items if i["origin"] == "found by Wafy")
+    extra = sum(1 for i in items if i.get("origin") == "found by Wafy")
     closed = sum(1 for i in items if i["status"] == "cleared")
     records = sum(len(i.get("research", [])) for i in items)
     spared = sum(1 for i in items if i.get("route", {}).get("to") == "reviewer")
@@ -308,7 +405,8 @@ def flow(c: dict, first: str, mine: int) -> str:
          f"Read {lines} card and debit payments and every receipt. {matched} already match a document to the penny."
          if lines else f"Read the firm's query list: {plural(len(items), 'open question')} for this client."),
         ("code", len(items), "things to chase",
-         f"Found {plural(len(items), 'thing')} with no paperwork" + (f", {extra} of them not on the firm's list." if extra else ".")),
+         (c.get("gap_check") or {}).get("summary") and f"Gap rules R1 to R4 on the raw bank lines and invoices. {c['gap_check']['summary']}."
+         or f"Found {plural(len(items), 'thing')} with no paperwork" + (f", {extra} of them not on the firm's list." if extra else ".")),
         ("code", c["replies_read"], "replies read",
          f"Read {plural(c['replies_read'], 'new message')}: chats, photos, voice notes and emails. "
          + (f"{plural(closed, 'receipt')} matched to the penny and closed." if closed else "None closed an item on its own.")),
@@ -336,15 +434,16 @@ def flow(c: dict, first: str, mine: int) -> str:
 
 
 def proof_rows(i: dict, raw_link) -> str:
-    rows = [f"<div><span class='k'>Statement</span><span class='v'>{e(x['label'])}</span>{raw_link(x, 'Open')}</div>"
-            for x in i["evidence"][:3]]
-    if len(i["evidence"]) > 3:
-        rows.append(f"<div><span class='k'></span><span class='v'>and {len(i['evidence']) - 3} more lines like these</span></div>")
+    evidence = i.get("evidence") or []
+    rows = [f"<div><span class='k'>Evidence</span><span class='v'>{e(x['label'])}</span>{raw_link(x, 'Open')}</div>"
+            for x in evidence[:6]]
+    if len(evidence) > 6:
+        rows.append(f"<div><span class='k'></span><span class='v'>and {len(evidence) - 6} more lines like these</span></div>")
     cited = set(i.get("route", {}).get("cites") or [])
     rows += [f"<div><span class='k'>{e(x['kind'])}</span><span class='v'>{e(x['text'])}</span>{raw_link(x['source'], 'Open')}</div>"
              for x in i.get("research", []) if x["id"] in cited]
     rows += [f"<div><span class='k'>Message</span><span class='v'>{e(r['who'].split('<')[0].strip())}, {e(r['channel'])}, "
-             f"{r['when']:%d %b %H:%M}</span>{raw_link(r['source'], 'Open')}</div>" for r in i["replies"]]
+             f"{r['when']:%d %b %H:%M}{', transcribed by ' + e(r['transcribed_by']) if r.get('transcribed_by') else ''}</span>{raw_link(r['source'], 'Open')}</div>" for r in i.get("replies", [])]
     rows += [f"<div><span class='k'>UK rule</span><span class='v'>{e(rule)} Check before sign-off.</span></div>"
              for rule in i.get("rule_notes", [])]
     return ''.join(rows)
@@ -354,22 +453,50 @@ def decision_card(i: dict, n: int, raw_link, can_decide: bool = True) -> str:
     """One thing for the reviewer: what it is, what was said, two buttons. The proof sits behind one click."""
     st = i["status"]
     body = ""
-    if st == "proposed":
+    replies = i.get("replies") or []
+    reject = True
+    if st == "needs_fiona":
+        chip = f"<span class='chip ask'>{DOT}Outside the engagement, for Fiona</span>"
+        asked = [r for r in replies if r.get("quote") or r.get("text")]
+        body = ("<div class='said'>" + (quote_of(asked[-1], 320) if asked else
+                f"<figure class='not'><blockquote>“{e(short(i.get('question') or i['title'], 320))}”</blockquote></figure>") + "</div>"
+                + (f"<p class='why'>{e(i['conflict'])}</p>" if i.get("conflict") else
+                   "<p class='why'>The engagement covers bookkeeping and Self Assessment only.</p>")
+                + "<p class='hold soft'>Not accepted by Wafy, and not answered. Taking it on or declining is Fiona's decision.</p>")
+        buttons = ("take on", "Take it on"), ("decline", "Decline")
+        reject = False
+    elif st == "proposed":
         chip = "<span class='chip'>Wafy suggests: no need to ask</span>"
         body = f"<p class='why'>{e(i['route']['reason'])}</p>"
         buttons = ("accept", "No need to ask"), ("ask again", "Ask the client")
     elif st == "conflict":
         chip = "<span class='chip err'>Two different answers</span>"
-        body = "<div class='said'>" + "".join(quote_of(r, 120) for r in i["replies"][-2:]) + "</div>"
+        body = ("<div class='said'>" + "".join(quote_of(r, 160) for r in replies[-2:]) + "</div>"
+                + bank_block(i, raw_link)
+                + "<p class='hold'>Not booked. Wafy does not choose between two answers: Fiona decides.</p>")
         buttons = ("ask again", "Ask the client to confirm"), ("accept", "Accept anyway")
     elif st == "unverified":
-        chip = f"<span class='chip ask'>{DOT}Answer is not from the client</span>"
-        body = "<div class='said'>" + quote_of(i["replies"][-1]) + "</div>"
+        ai = bool(replies) and is_assistant(replies[-1])
+        first = (i.get("client") or "the client").split()[0]
+        chip = (f"<span class='chip ask'>{DOT}From {e(first)}'s AI assistant, unverified</span>" if ai
+                else f"<span class='chip ask'>{DOT}Answer is not from the client</span>")
+        body = ("<div class='said'>" + (quote_of(replies[-1]) if replies else "") + "</div>"
+                + (f"<p class='hold soft'>From {e(first)}'s AI assistant, unverified. Formal answers must come from {e(first)}, "
+                   "so nothing is recorded on this answer.</p>" if ai else ""))
         buttons = ("ask again", "Ask the client to confirm"), ("accept", "Accept anyway")
     else:
         chip = "<span class='chip'>The client answered in words</span>"
-        body = "<div class='said'>" + quote_of(i["replies"][-1]) + "</div>"
+        body = "<div class='said'>" + (quote_of(replies[-1]) if replies else "") + "</div>"
         buttons = ("accept", "Accept"), ("ask again", "Ask again")
+    chip += rule_chip(i)
+    notes = list(i.get("rule_notes") or [])
+    if re.search(r"gym|grocer|takeaway", i.get("question") or "", re.I) and not any("wholly and exclusively" in x for x in notes):
+        notes.insert(0, UK_NOTE)
+    notes = [UK_NOTE if "wholly and exclusively" in x and '"wholly and exclusively"' not in x else x for x in notes]
+    body += "".join(f"<p class='uk'><b>UK rule to check</b>{e(x)}</p>" for x in notes)
+    body += attachments_block(i, raw_link)
+    if i.get("decision", {}).get("note"):
+        body += f"<p class='uk'><b>Your note</b>{e(i['decision']['note'])}</p>"
     rows = [proof_rows(i, raw_link)]
     for k in i.get("calls", []):
         body += (f"<div class='said'><figure class='call'><blockquote>“{e(short(k['said'], 220))}”</blockquote>"
@@ -383,32 +510,44 @@ def decision_card(i: dict, n: int, raw_link, can_decide: bool = True) -> str:
            f"<button class='ghost' name='action' value='edit'>Save edit</button></details>"
            f"<div class='act'><button name='action' value='{buttons[0][0]}'>{buttons[0][1]}</button>"
            f"<button class='ghost' name='action' value='{buttons[1][0]}'>{buttons[1][1]}</button>"
-           f"<button class='ghost reject' name='action' value='reject'>Reject</button></div></form>"
+           + ("<button class='ghost reject' name='action' value='reject'>Reject</button>" if reject else "") + "</div></form>"
            if can_decide else "<p class='readonly'>Only the reviewer can sign this off.</p>")
     return (f"<article class='d' id='{e(i['id'])}' style='--i:{n}'>{chip}"
-            f"<div class='head'><b>{e(i['title'])}</b><span class='badge s-{e(st)}'>{e(st)}</span><span class='amt'>{money(i)}</span></div>{body}{act}"
+            f"<div class='head'><b>{e(i['title'])}</b><span class='badge s-{e(st)}'>{e(st.replace('_', ' '))}</span><span class='amt'>{money(i)}</span></div>{body}{act}"
             f"<details class='ev'><summary>See the proof</summary><div class='rows'>{''.join(rows)}</div></details></article>")
+
+
+def done_label(i: dict) -> str:
+    action = i.get("decision", {}).get("action")
+    return {"take on": "taken on by Fiona", "decline": "declined by Fiona"}.get(action, "signed off by Fiona")
+
+
+def gap_banner(c: dict) -> str:
+    """Wafy's own gap check against Fiona's query list, and what else it found."""
+    g = c.get("gap_check") or {}
+    if not g.get("summary"):
+        return ""
+    extra = [x if isinstance(x, str) else str(x.get("label") or x.get("title") or x) for x in g.get("extra") or []]
+    return (f"<section class='gap' aria-label='Gap check'>{TICK}<div><b>{e(g['summary'])}</b>"
+            "<small>Found from the raw bank lines and invoices by four code rules: "
+            + "; ".join(f"{k} {v}" for k, v in RULES.items()) + ". Then compared with Fiona's query list.</small>"
+            + (f"<details class='ev'><summary>The {len(extra)} more Wafy found</summary><div class='rows'>"
+               + "".join(f"<div><span class='v'>{e(x)}</span></div>" for x in extra) + "</div></details>" if extra else "") + "</div></section>")
 
 
 def render(s: dict, cur: str | None, flash: str, bar_html: str, raw_link, can_send: bool,
            can_decide: bool = True, tail: str = "") -> tuple[str, str]:
     c = next((x for x in s["clients"] if x["folder"] == cur), s["clients"][0])
     first = (c["contact"] or c["name"]).split()[0]
-    groups = lambda x: ([i for i in x["items"] if i["status"] in ("conflict", "unverified", "answered", "proposed")],
-                        [i for i in x["items"] if i["status"] in ("open", "acknowledged")],
-                        [i for i in x["items"] if i["status"] in ("cleared", "accepted")])
-    rail = ["<nav class='rail' aria-label='Clients'><h2>Clients</h2>"]
-    for x in s["clients"]:
-        m, w, d = groups(x)
-        rail.append(f"<a href='/?client={x['folder']}' {'aria-current=page' if x is c else ''}><span class='n'><span>{e(x['name'])}</span>"
-                    + (f"<b class='cnt' title='need you'>{len(m)}</b>" if m else "") + "</span>"
-                    f"<small>{len(d)} of {len(x['items'])} done</small>{meter(len(d), len(m), len(w))}</a>")
-    rail.append("</nav>")
+    groups = lambda x: ([i for i in x["items"] if i["status"] in MINE],
+                        [i for i in x["items"] if i["status"] in WAITING],
+                        [i for i in x["items"] if i["status"] in DONE])
     mine, waiting, done = groups(c)
     asks = len(c["ask_now"])
     main = [f"<div class='flash'>{e(flash)}</div>" if flash else "",
             f"<header class='hero'><wafy-presence state='idle' size='64' label='Wafy'></wafy-presence><div><h1>{e(c['name'])}</h1>"
-            f"<p>{e(c['contact'] + ' · ') if c['contact'] and c['contact'] != c['name'] else ''}{c['replies_read']} new messages read this week</p></div></header>",
+            f"<p>Open quarter, September to November · {c['replies_read']} new messages read this week</p></div></header>",
+            gap_banner(c),
             "<section class='stats' aria-label='Summary'>"
             f"<div class='stat'><b>{DOT if mine else ''}{len(mine)}</b><span>{'need you' if can_decide else 'need the reviewer'}</span></div>"
             f"<div class='stat'><b>{asks}</b><span>{'question' if asks == 1 else 'questions'} for {e(first)}</span></div>"
@@ -437,13 +576,17 @@ def render(s: dict, cur: str | None, flash: str, bar_html: str, raw_link, can_se
             "<p class='fine'>Test only. It goes to the team's own phone, never to the client.</p></section>")
     now = set(c["ask_now"])
     if waiting:
-        main.append(f"<details class='fold'><summary>Waiting on {e(first)}<span class='c'>{len(waiting)}</span></summary>" + "".join(
-            f"<details class='line pf' id='q-{e(i['id'])}'><summary><span class='t'>{e(i['title'])}</span><span class='a'>{money(i)}</span>"
-            f"<small>{'in this message' if i['id'] in now else 'held back'}</small></summary><div class='rows'>{proof_rows(i, raw_link)}</div></details>" for i in waiting) + "</details>")
+        main.append(f"<details class='fold' open><summary>Waiting on {e(first)}<span class='c'>{len(waiting)}</span></summary>" + "".join(
+            f"<details class='line pf' id='q-{e(i['id'])}'{' open' if i['status'] == 'still_open' else ''}><summary><span class='t'>{e(i['title'])}</span><span class='a'>{money(i)}</span>"
+            f"{rule_chip(i)}<small>{'replied, nothing proved yet' if i['status'] == 'still_open' else 'in this message' if i['id'] in now else 'held back'}</small></summary>"
+            + ("<div class='said'>" + "".join(quote_of(r) for r in [r for r in (i.get('replies') or []) if r.get('quote')][-1:]) + "</div>"
+               + ("<p class='hold soft'>Some receipts are proved, the rest are not. Wafy chases again for what is still missing.</p>" if i.get('progress') else
+                  "<p class='hold soft'>Replied, nothing proved yet. Words do not prove payment, so Wafy chases again.</p>") if i['status'] == 'still_open' else "")
+            + f"{attachments_block(i, raw_link)}<div class='rows'>{proof_rows(i, raw_link)}</div></details>" for i in waiting) + "</details>")
     if done:
         main.append(f"<details class='fold'><summary>Done<span class='c'>{len(done)}</span></summary>" + "".join(
             f"<div class='line'><span class='proved'>{TICK}</span><span class='t'>{e(i['title'])}</span><span class='a'>{money(i)}</span>"
-            f"<small>{'matched to the penny' if i['status'] == 'cleared' else 'signed off by you'}</small></div>" for i in done) + "</details>")
-    body = (f"{bar_html}<div class='shell'>{''.join(rail)}<main>{''.join(main)}</main></div>"
+            f"<small>{'matched to the penny' if i['status'] == 'cleared' else done_label(i)}</small></div>" for i in done) + "</details>")
+    body = (f"{bar_html}<div class='shell'><main>{''.join(main)}</main></div>"
             f"<script src='/brand/agent/wafy-presence.js'></script><script>{JS}</script>{tail}")
     return f"Wafy · {c['name']}", body

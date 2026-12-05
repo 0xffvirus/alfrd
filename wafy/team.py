@@ -132,7 +132,7 @@ def calls_for(s: dict, user: dict) -> list[dict]:
                      f"who is not the client's contact. They said: \"{_short(r.get('quote') or r['text'])}\" "
                      f"Do you want to rely on that, or should I ask {first} to confirm?")
                 why = "Answer is not from the client"
-            elif (user["role"] == "bookkeeper" and i["origin"] == "found by Wafy" and i["status"] in ("open", "acknowledged")
+            elif (user["role"] == "bookkeeper" and i.get("origin") == "found by Wafy" and i["status"] in ("open", "acknowledged")
                   and i.get("route", {}).get("to") != "reviewer"):
                 q = (f"For {c['name']}: {about}. I found this on the statements with no paperwork, and it is not on your "
                      f"query list. Do you already know what it is, or should I ask {first}?")
@@ -424,7 +424,8 @@ def login_page(error: str = "") -> str:
 
 ITEM_STATUS = {"cleared": ("ok", "Matched to the penny"), "accepted": ("ok", "Signed off"), "answered": ("ask", "Answered in words"),
                "proposed": ("ask", "For the reviewer"), "conflict": ("err", "Two answers"), "unverified": ("ask", "Sender not verified"),
-               "acknowledged": ("", "Client replied, no document"), "open": ("", "No reply")}
+               "acknowledged": ("", "Client replied, no document"), "open": ("", "No reply"),
+               "needs_fiona": ("ask", "Outside the engagement, for Fiona"), "still_open": ("", "Replied, nothing proved yet")}
 
 
 UNIFIED = HERE.parent / "unified" / "data" / "unified.jsonl"
@@ -460,8 +461,8 @@ def book_rows(c: dict, closed: dict | None) -> list[dict]:
     """Every figure the platform holds for one client, each with the file and row it came from."""
     rows, known = [], {}
     for i in c["items"]:
-        cls, label = ITEM_STATUS[i["status"]]
-        src = i["evidence"][0] if i["evidence"] else None
+        cls, label = ITEM_STATUS.get(i["status"], ("", i["status"].replace("_", " ").capitalize()))
+        src = i["evidence"][0] if i.get("evidence") else None
         rows.append({"date": "", "what": i["title"], "kind": "Chase item", "amount": i.get("amount"), "status": label, "cls": cls, "src": src})
         if src and "row" in src:
             known[(src["file"], src["row"])] = (cls, "Chasing: " + label[0].lower() + label[1:])
@@ -518,9 +519,7 @@ def books_page(s: dict, cur: str | None, closed: dict | None, raw_link) -> tuple
     c = next((x for x in s["clients"] if x["folder"] == cur), s["clients"][0])
     rows = book_rows(c, closed)
     h = [f"<div class='bk-head'><h1>{e(c['name'])}</h1><p>{e(closed['period']['label']) if closed else 'Everything Wafy holds for this client'}"
-         " · every figure opens the row it came from</p></div>",
-         "<nav class='pills' aria-label='Clients'>" + "".join(
-             f"<a href='/books?client={x['folder']}' {'aria-current=page' if x is c else ''}>{e(x['name'])}</a>" for x in s["clients"]) + "</nav>"]
+         " · every figure opens the row it came from</p></div>"]
     if closed:
         h.append("<h2>Figures for the return, added up in code</h2><div class='figs'>" + "".join(
             f"<div class='fig' style='--i:{n}'><small>{e(f['box'])}</small><b>{_money(f['amount'])}</b><span>{e(f['label'])}</span></div>"

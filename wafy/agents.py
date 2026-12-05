@@ -152,7 +152,7 @@ def _valid_route(decision: dict, evidence: list[dict]) -> bool:
 
 
 def triage(root: Path, client: dict) -> None:
-    items = [i for i in client["items"] if i["origin"] == "found by Wafy" or i["status"] in ("open", "acknowledged")]
+    items = [i for i in client["items"] if i["origin"] == "found by Wafy" or i["status"] in ("open", "acknowledged", "still_open")]
     for i in items:
         i["research"] = research(root, client["folder"], i)
         i["route"] = {"to": "client", "by": "default", "reason": ""}
@@ -199,7 +199,7 @@ def _figures_ok(text: str, allowed: set[Decimal], first_name: str) -> bool:
 
 def write_message(client: dict, sender: str) -> None:
     first = (client["contact"] or client["name"]).split()[0]
-    need = [i for i in client["items"] if i["status"] in ("open", "acknowledged")]
+    need = [i for i in client["items"] if i["status"] in ("open", "acknowledged", "still_open")]
     need.sort(key=lambda i: (i["origin"] != "query list", -(i["amount"] or 0)))
     now, later = need[:ASK_LIMIT], need[ASK_LIMIT:]
     got = [i for i in client["items"] if i["status"] == "cleared"]

@@ -27,6 +27,8 @@ from . import agents, chase, docs, team, ui
 HERE = Path(__file__).resolve().parent
 OUT = Path("out")
 ROOT = Path("pack")
+CLIENT = "jordan-lee"  # ICE.md: this submission covers Jordan Lee only
+DECIDED = ("accept", "take on", "decline")  # reviewer actions that close an item
 e = html.escape
 
 STATUS = {
@@ -36,12 +38,14 @@ STATUS = {
     "proposed": ("proposed", "Firm's records explain it, for Fiona"),
     "unverified": ("ask", "Unverified sender, for Fiona"),
     "conflict": ("error", "Conflict, for Fiona"),
+    "needs_fiona": ("ask", "Outside the engagement, for Fiona"),
+    "still_open": ("open", "Replied, nothing proved yet"),
     "acknowledged": ("open", "Seen, no answer yet"),
     "open": ("open", "No reply"),
 }
 GROUPS = [
-    ("For Fiona to decide", ("conflict", "unverified", "answered", "proposed")),
-    ("Still needs an answer", ("acknowledged", "open")),
+    ("For Fiona to decide", ("conflict", "needs_fiona", "unverified", "answered", "proposed")),
+    ("Still needs an answer", ("still_open", "acknowledged", "open")),
     ("Done", ("cleared", "accepted")),
 ]
 
@@ -165,7 +169,7 @@ def decisions() -> dict:
 
 
 def state(week: bool) -> dict:
-    s = chase.run(ROOT, with_replies=week)
+    s = chase.run(ROOT, only=CLIENT, with_replies=week)
     agents.run(ROOT, s)
     done = decisions()
     for c in s["clients"]:
@@ -173,28 +177,43 @@ def state(week: bool) -> dict:
             d = done.get(i["id"])
             if d and week:
                 i["decision"] = d
-                i["status"] = "accepted" if d["action"] == "accept" else "open"
+                if d["action"] in DECIDED:
+                    i["status"] = "accepted"
+                elif d["action"] != "edit":  # an edit saves the reviewer's note and leaves the item where it is
+                    i["status"] = "open"
         count = lambda *st: sum(1 for i in c["items"] if i["status"] in st)
-        c["counts"] = {"cleared": count("cleared", "accepted"), "for_reviewer": count("answered", "conflict", "unverified", "proposed"),
-                       "still_open": count("open", "acknowledged"), "total": len(c["items"])}
+        c["counts"] = {"cleared": count("cleared", "accepted"),
+                       "for_reviewer": count("answered", "conflict", "unverified", "proposed", "needs_fiona"),
+                       "still_open": count("open", "acknowledged", "still_open"), "total": len(c["items"])}
         sender = next((i["asked"]["by"] for i in c["items"] if i.get("asked")), "Tom").split()[0]
-        agents.write_message(c, sender)
+        chase_again = [i for i in c["items"] if i["status"] == "still_open"]
+        for i in chase_again:  # the writer asks again about what a reply did not prove
+            i["status"] = "acknowledged"
+        try:
+            agents.write_message(c, sender)
+        finally:
+            for i in chase_again:
+                i["status"] = "still_open"
         kept = [i for i in c["items"] if i.get("route", {}).get("to") == "reviewer" and i.get("decision", {}).get("action") != "ask again"]
         c["counts"]["kept_items"] = len(kept)
-        c["counts"]["kept_payments"] = sum(len(i["evidence"]) or 1 for i in kept)
+        c["counts"]["kept_payments"] = sum(len(i.get("evidence") or []) or 1 for i in kept)
     return s
 
 
 def item_card(i: dict, week: bool) -> str:
-    cls, label = STATUS[i["status"]]
-    amt = chase.gbp(Decimal(str(i["amount"]))) if i["amount"] is not None else ""
+    cls, label = STATUS.get(i["status"], ("open", i["status"].replace("_", " ").capitalize()))
+    amt = chase.gbp(Decimal(str(i["amount"]))) if i.get("amount") is not None else ""
     h = [f"<div class='card' id='{e(i['id'])}'><div class='row'><span class='t'>{e(i['title'])}</span>"
          f"<span class='amt'>{amt}</span><span class='pill {cls}'>{label}</span></div>",
-         f"<p class='q'>{e(i['question'])}</p>"]
+         f"<p class='q'>{e(i.get('question') or '')}</p>"]
     asked = (f"asked by {e(i['asked']['by'])} on {i['asked']['on']:%d %b}, {e(i['asked']['channel'].lower())}"
-             if i.get("asked") else "found by Wafy: a payment with no document. Not asked yet")
+             if i.get("asked") else "a request in the client's reply, not something the firm asked" if i.get("kind") == "request"
+             else "found by Wafy: a payment with no document. Not asked yet")
     h.append(f"<div class='src'><span class='tag'>Origin</span><span>{asked}</span></div>")
-    ev = i["evidence"]
+    if i.get("rule"):
+        h.append(f"<div class='src'><span class='tag'>Gap rule</span><span>{e(i['rule'])}: {e(ui.RULES.get(i['rule'], ''))}"
+                 + (". Found by Wafy from the raw files." if i.get("found_by_wafy") else "") + "</span></div>")
+    ev = i.get("evidence") or []
     show = "".join(f"<div class='src'><span class='tag'>Evidence</span><span>{e(x['label'])}</span>"
                    f"{raw_link(x, x['file'].split('/')[-1] + ', ' + x['where'])}</div>" for x in ev[:3])
     if len(ev) > 3:
@@ -214,9 +233,12 @@ def item_card(i: dict, week: bool) -> str:
             if not cited or x["id"] in cited:
                 h.append(f"<div class='src rec'><span class='tag'>{e(x['kind'].capitalize())}</span><span>{e(x['text'])}</span>"
                          f" {raw_link(x['source'], x['source']['file'].split('/')[-1])}</div>")
-    for r in i["replies"]:
+    for r in i.get("replies") or []:
         bad = "" if r.get("verified_sender") else " bad"
-        who = e(r["who"]) + ("" if r.get("verified_sender") else " (not the client)")
+        who = e(r["who"]) + ("" if r.get("verified_sender") else " (AI assistant, unverified: formal answers must come from the client)"
+                             if ui.is_assistant(r) else " (not the client)")
+        if r.get("transcribed_by"):
+            who += f" · transcribed by {e(r['transcribed_by'])}"
         text = r.get("quote") or r["text"]
         h.append(f"<div class='reply{bad}'><q>“{e(text)}”</q><small>{who}, {e(r['channel'])}, {r['when']:%d %b %H:%M} · "
                  f"{raw_link(r['source'], 'open the message')}"
@@ -226,8 +248,20 @@ def item_card(i: dict, week: bool) -> str:
         p = i["proof"]
         h.append(f"<div class='proof'>Document {e(p['merchant'] or '')} {p['document_date']:%d/%m/%Y}: total {chase.gbp(p['document_total'])} "
                  f"− statement {chase.gbp(p['statement_amount'])} = difference {chase.gbp(p['difference'])}. Checked by code.</div>")
-    if i.get("conflict") and i["status"] in ("conflict", "unverified"):
+    if i.get("conflict") and i["status"] in ("conflict", "unverified", "needs_fiona"):
         h.append(f"<div class='warn'>{e(i['conflict'])}</div>")
+    if i["status"] == "needs_fiona":
+        h.append("<div class='warn'>Outside the engagement. Wafy has not accepted this request: Fiona decides.</div>")
+    if i.get("bank_supports") or i.get("bank_evidence"):
+        h.append(f"<div class='proof'><b>What the bank shows.</b> {e(i.get('bank_supports') or '')} Not booked: Fiona decides.</div>")
+        h.append("".join(f"<div class='src'><span class='tag'>Bank</span><span>{e(x.get('label', ''))}</span>"
+                         f"{raw_link(x, x['file'].split('/')[-1] + ', ' + x.get('where', ''))}</div>" for x in i.get("bank_evidence") or [] if x.get("file")))
+    if i.get("progress"):
+        h.append(f"<div class='proof'>{i['progress'].get('matched', 0)} of {i['progress'].get('of', 0)} receipts proved to the penny. Checked by code.</div>")
+    for a in i.get("attachments") or []:
+        acls, alabel = ui.ATT.get(a.get("status"), ("open", str(a.get("status"))))
+        h.append(f"<div class='src'><span class='tag'>Attached</span><span>{e(str(a.get('name', '')))}</span><span class='pill {acls}'>{e(alabel)}</span>"
+                 + (raw_link(a["line"], "bank line") if a.get("line") and a["line"].get("file") else "") + "</div>")
     for rule in i.get("rule_notes", []):
         h.append(f"<div class='rule'><b>UK rule to check</b>{e(rule)}</div>")
     if i.get("decision"):
@@ -238,10 +272,13 @@ def item_card(i: dict, week: bool) -> str:
                  f"<input type='hidden' name='id' value='{e(i['id'])}'><input type='hidden' name='client' value='{e(i['folder'])}'>"
                  "<button name='action' value='accept'>Confirm, no need to ask</button> "
                  "<button class='ghost' name='action' value='ask again'>Ask the client anyway</button></form></div>")
-    elif week and i["status"] in ("answered", "conflict", "unverified"):
+    elif week and i["status"] in ("answered", "conflict", "unverified", "needs_fiona"):
         h.append(f"<div class='actions'><form class='inline' method='post' action='/decide'>"
                  f"<input type='hidden' name='id' value='{e(i['id'])}'><input type='hidden' name='client' value='{e(i['folder'])}'>"
-                 + ("<button name='action' value='ask again'>Ask the client to confirm</button> "
+                 + ("<button name='action' value='take on'>Take it on</button> "
+                    "<button class='ghost' name='action' value='decline'>Decline</button>"
+                    if i["status"] == "needs_fiona" else
+                    "<button name='action' value='ask again'>Ask the client to confirm</button> "
                     "<button class='ghost' name='action' value='accept'>Accept anyway</button>"
                     if i["status"] in ("conflict", "unverified") else
                     "<button name='action' value='accept'>Accept the answer</button> "
@@ -288,14 +325,13 @@ def home(q: dict) -> bytes:
     cur = q.get("client", [s["clients"][0]["folder"]])[0]
     c = next((x for x in s["clients"] if x["folder"] == cur), s["clients"][0])
     wk = f"&week={'1' if week else '0'}"
-    tabs = "".join(
-        f"<a class='tab' href='/detail?client={x['folder']}{wk}' {'aria-current=page' if x is c else ''}>{e(x['name'])}"
-        f"<small>{x['counts']['for_reviewer']} to decide · {x['counts']['still_open']} open</small></a>" for x in s["clients"])
+    g = c.get("gap_check") or {}
+    tabs = f"<span class='tab' aria-current='page'>Gap check<small>{e(g['summary'])}</small></span>" if g.get("summary") else ""
     n = c["counts"]
     flash = f"<div class='flash'>{e(q['msg'][0])}</div>" if q.get("msg") else ""
     toggle = (f"<a class='tab' href='/detail?client={c['folder']}&week=0'>Show the list before replies</a>" if week else
               f"<a class='tab' aria-current='page' href='/detail?client={c['folder']}&week=1'>Read this week's replies</a>")
-    body = [f"<header class='top'>{nav()}<span class='sp'></span>{toggle}</header>", flash,
+    body = [f"<header class='top'>{nav()}<span class='sp'></span><a class='tab' href='/'>Back to the chase screen</a>{toggle}</header>", flash,
             f"<div class='tabs'>{tabs}</div>",
             f"<h1>{e(c['name'])}</h1><p class='lead'>Contact: {e(c['contact'] or 'not on file')}. "
             + (f"{c['replies_read']} new messages read from this-week/{e(c['folder'])}. " if week else "Replies not read yet. ")
@@ -343,6 +379,17 @@ def home(q: dict) -> bytes:
     return page(f"Wafy · {c['name']}", "".join(body))
 
 
+def bank_json_rows(path: Path) -> list[str] | None:
+    """An Open Banking transactions file as one line per transaction, in file order. None for any other JSON."""
+    try:
+        tx = json.loads(path.read_text(encoding="utf-8"))["Data"]["Transaction"]
+        return [" | ".join([t.get("BookingDateTime", "")[:10], t.get("CreditDebitIndicator", ""),
+                            f"{t['Amount']['Currency']} {t['Amount']['Amount']}", t.get("TransactionInformation", ""),
+                            t.get("TransactionId", "")]) for t in tx]
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
 def raw(q: dict) -> bytes:
     rel = q["file"][0]
     path = (ROOT / rel).resolve()
@@ -353,6 +400,10 @@ def raw(q: dict) -> bytes:
     suffix = path.suffix.lower()
     if suffix in (".jpg", ".jpeg", ".png"):
         return page(rel, head + f"<img class='doc' src='/file?path={quote(rel)}' alt='source document'>")
+    if suffix in (".opus", ".ogg", ".mp3", ".m4a", ".wav"):
+        return page(rel, head + f"<audio controls preload='metadata' style='width:100%;max-width:520px' src='/file?path={quote(rel)}'></audio>"
+                    "<p class='note'>The client's own voice note, exactly as it arrived. Wafy transcribes this audio and attaches the words "
+                    "to the item. Words are never proof on their own.</p>")
     if suffix == ".pdf":
         pages = docs.text_of(path).split("\f")
         lines = pages[int(q.get("page", ["1"])[0]) - 1].splitlines()
@@ -361,12 +412,14 @@ def raw(q: dict) -> bytes:
         lines = [""] * max(n for n, _ in rows)
         for n, cells in rows:
             lines[n - 1] = " | ".join(cells[k] for k in sorted(cells))
+    elif suffix == ".json" and (tx := bank_json_rows(path)) is not None:
+        lines = tx  # one row per transaction, so row N is the Nth transaction in the file
     else:
         data = path.read_bytes()
         try:
             lines = data.decode("utf-8").splitlines()
         except UnicodeDecodeError:
-            lines = data.decode("cp1252").splitlines()
+            lines = data.decode("cp1252", errors="replace").splitlines()
     trs = "".join(f"<tr id='r{n}' class='{'hit' if n == hit else ''}'><td class='n'>{n}</td><td>{e(l)}</td></tr>"
                   for n, l in enumerate(lines, start=1))
     return page(rel, head + f"<table class='raw'>{trs}</table><script>document.getElementById('r{hit}')?.scrollIntoView({{block:'center'}})</script>")
@@ -416,7 +469,8 @@ class Handler(BaseHTTPRequestHandler):
                 path = (ROOT / q["path"][0]).resolve()
                 if ROOT.resolve() not in path.parents or not path.is_file():
                     return self._send(b"not found", code=404)
-                self._send(path.read_bytes(), mimetypes.guess_type(path.name)[0] or "application/octet-stream")
+                ctype = "audio/ogg" if path.suffix.lower() == ".opus" else mimetypes.guess_type(path.name)[0]
+                self._send(path.read_bytes(), ctype or "application/octet-stream")
             elif u.path == "/state.json":
                 self._send(json.dumps(state(True), default=str, indent=1).encode(), "application/json")
             else:
@@ -481,6 +535,9 @@ class Handler(BaseHTTPRequestHandler):
                         f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "client": c["name"], "text": c["message"]}) + "\n")
                 except Exception as err:
                     ok, msg = False, f"Not sent: {err}"
+                if ok:  # the voice version, to the same Telegram chat; in the background, it can never fail or delay the text
+                    from . import voice
+                    threading.Thread(target=voice.send_voice_version, args=(c["name"], c["message"]), daemon=True).start()
             if api:
                 return self._send(json.dumps({"ok": ok, "msg": msg}).encode(), "application/json")
             return self._redirect(f"{back}?client={get('client')}&week={'1' if week else '0'}&msg={quote(msg)}")

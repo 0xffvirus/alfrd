@@ -19,7 +19,10 @@ class EmlAttachments(unittest.TestCase):
     def test_reads_all_fourteen_pdfs(self):
         records, skipped = docs.read_eml_documents(EML, PACK)
         self.assertEqual(len(records), 14)
-        self.assertEqual(len(skipped), 6)  # image-only scans: pdftotext finds no text
+        # how many have a text layer depends on the machine; a blank one is warned about, never dropped
+        blank = {r["attachment"] for r in records if not r["text"].strip()}
+        self.assertEqual({x["attachment"] for x in skipped}, blank)
+        self.assertEqual(len({r["sha1"] for r in records}), 14)
         for r in records:
             self.assertEqual(r["file"], "this-week/jordan-lee/email/01_2026-12-01_0914_assistant_reply.eml")
             self.assertTrue(r["attachment"], r)
