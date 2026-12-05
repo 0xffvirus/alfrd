@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Wafy (وفي) brand tokens. Soft Mono neutrals + one accent ("ask" blue).
+   Single source of truth for every screen, slide and card we make.
+   Decisions and reasons: brand/BRAND.md. Do not redefine values elsewhere.
+   ========================================================================== */
+
+@font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/IBMPlexSansArabic-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/IBMPlexSansArabic-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("fonts/IBMPlexMono-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Neutrals (soft-mono, unchanged) */
+  --color-canvas: #f7f7f7;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f0f0f0;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #545454;
+  --color-text-muted: #6b6b6b;
+  --color-border: #e3e3e3;
+  --color-border-control: #858585;
+  --color-action: #1a1a1a;
+  --color-action-hover: #303030;
+  --color-on-action: #ffffff;
+  --color-focus: #2f4bd8;
+
+  /* The one accent. It means "a person is asked". Use it for the ask and nothing else. */
+  --color-ask: #2f4bd8;          /* 6.7:1 on white: text-safe */
+  --color-ask-soft: #eef1fd;     /* tint behind ask badges and the ask card */
+  --color-ask-strong: #2238a8;   /* hover / pressed */
+  --color-ask-on-dark: #8fa0ff;  /* the ask on ink backgrounds (dot in the white lockup, dark slides): 7.2:1 on #1a1a1a */
+
+  /* Status. The product has four states; each has one colour pair. */
+  --color-proved: #216e39;       /* cleared to the penny by code */
+  --color-proved-soft: #e8f3ec;
+  --color-proposed: #1a1a1a;     /* waiting for a person to approve: ink outline, no fill */
+  --color-proposed-soft: #ffffff;
+  --color-open: #6b6b6b;         /* not looked at yet */
+  --color-open-soft: #f0f0f0;
+  --color-error: #b42318;        /* missed error, false alarm, failed check */
+  --color-error-soft: #fcecea;
+
+  /* Type */
+  --font-sans: "Plex", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-arabic: "Plex Arabic", "Plex", ui-sans-serif, system-ui, sans-serif;
+  --font-figures: var(--font-sans);  /* always with font-variant-numeric: tabular-nums */
+  --font-mono: "Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;  /* code, keys and Wafy in text (brand/ascii) */
+
+  --fs-hero: clamp(4rem, 3rem + 4.4444vw, 7rem);
+  --fs-statement: clamp(2.5rem, 2rem + 2.2222vw, 4rem);
+  --fs-section: clamp(2rem, 1.5833rem + 1.8519vw, 3.25rem);
+  --fs-subsection: clamp(1.5rem, 1.3333rem + 0.7407vw, 2rem);
+  --fs-card: clamp(1.375rem, 1.3333rem + 0.1852vw, 1.5rem);
+  --fs-lead: clamp(1.125rem, 1.0417rem + 0.3704vw, 1.375rem);
+  --fs-body: clamp(1rem, 0.9583rem + 0.1852vw, 1.125rem);
+  --fs-meta: 0.875rem;
+  --fs-label: 0.75rem;
+  --fs-button: 1rem;
+  --tracking-tight: -0.02em;     /* headings 32px and up */
+  --tracking-label: 0.06em;      /* uppercase labels only */
+
+  /* Spacing (4px base) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px; --space-32: 128px;
+
+  /* Shape and depth */
+  --radius-small: 12px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 8px 24px rgb(0 0 0 / 6%);
+  --shadow-control: 0 4px 12px rgb(0 0 0 / 8%);
+  --shadow-hover: 0 12px 28px rgb(0 0 0 / 10%);
+
+  /* Layout */
+  --content-max: 1120px;
+  --reading-max: 720px;
+  --gutter: 24px;
+
+  /* Motion */
+  --dur-state: 160ms;
+  --dur-hover: 200ms;
+  --dur-reveal: 400ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-state: 0ms; --dur-hover: 0ms; --dur-reveal: 0ms; }
+}

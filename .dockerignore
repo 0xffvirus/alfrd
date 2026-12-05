@@ -1,0 +1,10 @@
+.git
+**/.env
+**/.env.*
+**/__pycache__
+pack/*.zip
+pack/starter
+**/*answer*
+out/calls.json
+out/decisions.json
+brand/previews

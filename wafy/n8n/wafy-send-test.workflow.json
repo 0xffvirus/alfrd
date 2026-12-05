@@ -1,0 +1,27 @@
+{
+  "name": "Wafy send test message",
+  "id": "WafySendTestWf01",
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "pinData": {},
+  "tags": [],
+  "nodes": [
+    {"id": "s1", "name": "Send test", "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [0, 0],
+     "webhookId": "7d2a4c1e-3b5f-4e8a-9c6d-1f0e2a3b4c5d",
+     "notes": "Wafy chase screen. POST {client, text, test:true} with X-Recon-Secret. Delivers only to the team's own Telegram chat.",
+     "parameters": {"httpMethod": "POST", "path": "wafy/send-test", "authentication": "headerAuth", "responseMode": "responseNode", "options": {}},
+     "credentials": {"httpHeaderAuth": {"id": "ReconSecretCred1", "name": "Recon secret"}}},
+    {"id": "s2", "name": "Only tests", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [220, 0],
+     "parameters": {"jsCode": "// Refuse anything that is not marked as a test. The chat id is fixed in the next node, so no caller can choose a recipient.\nconst b = $json.body ?? {};\nconst text = String(b.text ?? '').trim();\nif (b.test !== true || text === '') { throw new Error('test:true and text are required'); }\nreturn [{ json: { text: `TEST · would go to ${String(b.client ?? 'client')}\\n\\n${text}`.slice(0, 3900) } }];"}},
+    {"id": "s3", "name": "Telegram to team", "type": "n8n-nodes-base.telegram", "typeVersion": 1.2, "position": [440, 0],
+     "parameters": {"chatId": "__TELEGRAM_CHAT_ID__", "text": "={{ $json.text }}", "additionalFields": {"appendAttribution": false}},
+     "credentials": {"telegramApi": {"id": "WafyTelegramCred1", "name": "Wafy test bot"}}},
+    {"id": "s4", "name": "Reply sent", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.1, "position": [660, 0],
+     "parameters": {"respondWith": "json", "responseBody": "={{ { sent: true, message_id: $json.result.message_id } }}", "options": {}}}
+  ],
+  "connections": {
+    "Send test": {"main": [[{"node": "Only tests", "type": "main", "index": 0}]]},
+    "Only tests": {"main": [[{"node": "Telegram to team", "type": "main", "index": 0}]]},
+    "Telegram to team": {"main": [[{"node": "Reply sent", "type": "main", "index": 0}]]}
+  }
+}
