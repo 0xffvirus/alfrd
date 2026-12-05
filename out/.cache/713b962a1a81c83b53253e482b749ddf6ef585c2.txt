@@ -1,0 +1,61 @@
+  Creekway FX                                                                           USD ACCOUNT STATEMENT
+  Creekway FX Ltd                                                                                                         01/09/2026 to
+                                                                                        Period
+  7 Shoreditch Wharf, London, E1 6KV                                                                                         30/09/2026
+  Tel: 020 7946 0904 | Web: https://creekwayfx.test
+                                                                                        Account Holder                         Jordan Lee
+                                                                                        USD Account No                 CW-USD-90014822
+                                                                                        US Routing
+                                                                                                                                021000000
+                                                                                        (ACH/Wire)
+
+                                                                                        SWIFT / BIC                           CRKWGB2LXXX
+                                                                                        Statement Ref                  CW-STMT-2026-09
+
+
+ OPENING BALANCE                       TOTAL CREDITS                   TOTAL DEBITS                       CLOSING BALANCE
+
+ $3,640.00                             $4,000.00                       $3,963.00                          $3,677.00
+
+
+ Date               Description                                                           Money Out      Money In (USD)       Balance (USD)
+                                                                                              (USD)
+
+ 01/09/2026         OPENING BALANCE BROUGHT FORWARD                                                                             $3,640.00
+ 02/09/2026         CARD USD - TWEENBOX CLOUD (TBX-2026-0901)                                $65.00                             $3,575.00
+ 04/09/2026         CARD USD - RENDERFORGE PRO (RFG-8801)                                    $48.00                             $3,527.00
+ 05/09/2026         CARD USD - SPLINECRAFT ASSETS (SPL-2026-09)                              $39.00                             $3,488.00
+ 07/09/2026         CARD USD - RENDERFORGE PRO (RFG-8814)                                    $62.50                             $3,425.50
+ 09/09/2026         CARD USD - SPLINECRAFT ASSETS (SPL-4412)                                 $24.00                             $3,401.50
+ 11/09/2026         CARD USD - RENDERFORGE PRO (RFG-8829)                                    $55.00                             $3,346.50
+ 14/09/2026         CARD USD - RENDERFORGE PRO (RFG-8842)                                    $74.00                             $3,272.50
+ 16/09/2026         CARD USD - TWEENBOX CLOUD (TBX-2026-0916)                                $24.00                             $3,248.50
+ 17/09/2026         CARD USD - SPLINECRAFT ASSETS (SPL-4438)                                 $29.00                             $3,219.50
+ 19/09/2026         CARD USD - RENDERFORGE PRO (RFG-8859)                                    $41.50                             $3,178.00
+ 21/09/2026         CARD USD - RENDERFORGE PRO (RFG-8871)                                    $58.00                             $3,120.00
+ 22/09/2026         CARD USD - TWEENBOX CLOUD (TBX-2026-0922)                                $18.00                             $3,102.00
+ 23/09/2026         CARD USD - SPLINECRAFT ASSETS (SPL-4460)                                 $34.00                             $3,068.00
+ 24/09/2026         WIRE CREDIT - PARALLAX STUDIO INC (JL-2026-053)                                         $4,000.00           $7,068.00
+
+ 25/09/2026         CARD USD - RENDERFORGE PRO (RFG-8890)                                    $82.00                             $6,986.00
+ 25/09/2026         FX TRANSFER TO FOUNDRY GBP 12-34-61 (CW-FX-20260925 @                $3,200.00                              $3,786.00
+                    1.3757)
+
+ 27/09/2026         CARD USD - RENDERFORGE PRO (RFG-8904)                                    $36.00                             $3,750.00
+
+ 28/09/2026         CARD USD - SPLINECRAFT ASSETS (SPL-4481)                                 $19.00                             $3,731.00
+ 29/09/2026         CARD USD - RENDERFORGE PRO (RFG-8918)                                    $49.00                             $3,682.00
+
+ 30/09/2026         CREEKWAY FX USD MONTHLY ACCOUNT FEE                                          $5.00                          $3,677.00
+
+
+ NOTES
+
+ Currency: US Dollars (USD). Outgoing GBP transfers convert to Jordan Lee's Foundry Bank GBP account (12-34-61 / 67812345).
+ For HMRC tax reporting, convert USD receipts using HMRC monthly exchange rates for the month received.
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                                               Page 1 of 1
+

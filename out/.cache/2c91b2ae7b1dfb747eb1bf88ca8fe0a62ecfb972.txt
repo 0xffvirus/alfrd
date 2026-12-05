@@ -1,0 +1,30 @@
+ Margate Stationery Co                 RECEIPT
+ Card Receipt (****3456)               Number                 RCPT-035
+ Date: 11/11/2026
+                                       Date                 11/11/2026
+
+
+ BILL TO                               ACCOUNT REFERENCE
+
+ Marram & Moth Ltd                     Document: RCPT-035
+ 3 Fort Lane, Margate CT9 1VC          Issued: 11/11/2026
+
+
+
+ Item                                                          Net (£)
+
+ Thermal labels 4x6 (2500)                                      £33.00
+
+
+
+                                       Net                      £33.00
+
+                                       VAT                       £6.60
+
+                                       Total Paid              £39.60
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                         Page 1 of 1
+

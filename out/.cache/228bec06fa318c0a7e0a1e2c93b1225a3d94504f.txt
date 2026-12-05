@@ -1,0 +1,31 @@
+  Supplies Online                                   VAT RECEIPT
+  UK Retail & Trade Supply                          Number                            CD-0119
+  Receipt Ref: CD-0119
+                                                    Date                           09/10/2026
+                                                    Paid By                   Card ending 1234
+
+
+ BILL TO                                            ACCOUNT REFERENCE
+
+ Larkhall Coffee Roasters Ltd                       Document: CD-0119
+ Arch 7, Mordaunt Yard, London SW9 7CK              Issued: 09/10/2026
+
+
+
+ Item                                    VAT Rate          Net             VAT            Total
+
+ Thermal Dispatch Labels (12 rolls)          20%      £60.00             £12.00         £72.00
+
+
+
+                                                    Net                                 £60.00
+
+                                                    VAT                                 £12.00
+
+                                                    Paid                               £72.00
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                   Page 1 of 1
+

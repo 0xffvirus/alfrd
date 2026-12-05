@@ -1,0 +1,32 @@
+  Renderforge Pro LLC                                                  RECEIPT
+  Digital Billing Receipt | Support: billing@renderforgepro.test       Number                            RFG-8972
+                                                                       Date                            11/10/2026
+                                                                       Currency                                 USD
+                                                                                            Creekway FX USD Card -
+                                                                       Payment
+                                                                                                              Paid
+
+
+ BILL TO                                                               ACCOUNT REFERENCE
+
+ Jordan Lee                                                            Document: RFG-8972
+ Flat 12, 40 Jersey Street, Manchester M4 6CI                          Issued: 11/10/2026
+ Email: jordan@jordanlee.test
+
+
+
+ Item                                                                                     Qty         Amount (USD)
+
+ RENDERFORGE PRO (RFG-8972)                                                                 1               $79.50
+
+
+ NOTES & STATUTORY DECLARATIONS                                        Subtotal                             $79.50
+ Billed in US Dollars via Creekway FX USD account (CW-USD-90014822).   Tax                                   $0.00
+
+                                                                       Total Paid (USD)                    $79.50
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                       Page 1 of 1
+

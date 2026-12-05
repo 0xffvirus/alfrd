@@ -1,0 +1,86 @@
+Hollybush Lettings                                                                  LANDLORD STATEMENT
+64 Hoe Street Passage, London, E17 4MC                                                                                     HBL-2026-11-27CR
+Tel: 020 7946 0501 | Email: statements@hollybushlettings.test                                         Statement Period: 26/10/2026 to 25/11/2026
+Company No: 98412299 | VAT Reg: GB901714011                                                                                   Issued: 03/12/2026
+                                                                                                                          Payout Date: 26/11/2026
+
+
+ Landlord: Helen Carter (18 Alderney Terrace, London E17 3MC)
+ Managed Property: 27 Coppermill Road, London E17 6KV (Flats 1, 2 and 3, Full Management 12% + VAT)
+
+
+ Flat 1, 27 Coppermill Road, London E17 6KV - Tenant: Daniel Okafor (Monthly rent: £2,050.00)
+Date               Description / Reference                                            Net (£)         VAT (£)       Gross (£)   To Landlord (£)
+
+01/11/2026         Rent received - Daniel Okafor                                    2050.00             0.00        2050.00            2050.00
+
+25/11/2026         Management fee (12% + VAT)                                       -246.00           -49.20        -295.20            -295.20
+
+25/11/2026         Fee adjustment credit - refund of October management fee            30.00            6.00           36.00             36.00
+                   overcharge
+
+                   Flat 1 Net to Landlord                                                                                            £1,790.80
+
+
+ Flat 2, 27 Coppermill Road, London E17 6KV - Tenant: Marcus Bello (Monthly rent: £2,150.00)
+Date               Description / Reference                                            Net (£)         VAT (£)       Gross (£)   To Landlord (£)
+
+03/11/2026         Rent received - Marcus Bello                                     2150.00             0.00        2150.00            2150.00
+
+25/11/2026         Management fee (12% + VAT)                                       -258.00           -51.60        -309.60            -309.60
+
+                   Flat 2 Net to Landlord                                                                                           £1,840.40
+
+
+ Flat 3, 27 Coppermill Road, London E17 6KV - Tenant: Niamh Gallagher (Monthly rent: £2,100.00)
+Date               Description / Reference                                            Net (£)         VAT (£)       Gross (£)   To Landlord (£)
+
+01/11/2026         Rent received - Niamh Gallagher                                  2100.00             0.00        2100.00            2100.00
+
+13/11/2026         Contractor invoice WSE-4189 - Waltham Spark Electrical           -140.00           -28.00        -168.00            -168.00
+
+25/11/2026         Management fee (12% + VAT)                                       -252.00           -50.40        -302.40            -302.40
+
+                   Flat 3 Net to Landlord                                                                                            £1,629.60
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                                                   Page 1 of 2
+ Hollybush Lettings - Statement Summary
+ Statement HBL-2026-11-27CR | Period: 26/10/2026 to 25/11/2026 | Property: 27 Coppermill Road, London E17 6KV
+
+
+                                           Mgmt Fees (incl
+ Flat                     Gross Rent                             Setup Fees        Repairs Paid         Other / Adj     Net to Landlord
+                                                    VAT)
+
+ Flat 1                   £2,050.00              -£259.20             £0.00              £0.00                  £0.00       £1,790.80
+
+ Flat 2                   £2,150.00              -£309.60             £0.00              £0.00                  £0.00       £1,840.40
+
+ Flat 3                   £2,100.00              -£302.40             £0.00          -£168.00                   £0.00       £1,629.60
+
+ TOTAL                    £6,300.00              -£871.20             £0.00          -£168.00                   £0.00       £5,260.80
+
+
+
+ Remittance Details
+ Net amount remitted by BACS on 26/11/2026: £5,260.80
+ Destination: Hartwell Bank | Sort Code: 12-34-60 | Account: 56781234
+ VAT Invoice Note: Management and setup fees above include VAT at 20% (Total VAT on Hollybush fees this statement: £145.20).
+ Hollybush Lettings VAT Registration No: GB901714011.
+
+
+ Statement Notes
+ - Statements cover rent and disbursements received between the 26th of the previous month and the 25th of the current month.
+ - Fee adjustment credit on Flat 1 (£36.00, being £30.00 + £6.00 VAT): refunds a management fee overcharge applied in error to Flat 1
+ on the 26/09/2026 to 25/10/2026 statement during our property-management software migration.
+ - We apologise for the delay issuing this PDF statement following our transition to new accounting software. Your BACS payout of
+ £5,260.80 was remitted on time on 26/11/2026.
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                                          Page 2 of 2
+

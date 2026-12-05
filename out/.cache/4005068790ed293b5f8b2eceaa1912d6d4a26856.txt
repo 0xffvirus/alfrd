@@ -1,0 +1,45 @@
+  Thameside Card Services                                                                  BUSINESS CARD STATEMENT
+  Business Credit Card Division, 22 Lombard Terrace, London EC3V 4KM                                                          21/05/2026 to
+                                                                                           Period
+  Tel: 020 7946 0900                                                                                                             20/06/2026
+                                                                                                                            Maya Fernandes
+                                                                                           Cardholder                     (Larkhall Coffee
+                                                                                                                             Roasters Ltd)
+                                                                                           Card Ending                                    5678
+                                                                                           Account Ref                        TCS-9041-5678
+
+
+ OPENING BALANCE                       PAYMENTS RECEIVED                 NEW SPEND                            CLOSING BALANCE
+
+ £1,385.40                             £1,385.40                         £1,488.00                            £1,488.00
+
+
+ Date                    Merchant / Description                                                                                         Amount
+
+ 05/06/2026              DIRECT DEBIT PAYMENT - THANK YOU                                                                         -£1,385.40
+
+ 02/06/2026              LAMBETH DAIRY WHOLESALE                                                                                      £168.00
+ 03/06/2026              SOUTH LONDON PACKAGING                                                                                       £134.40
+ 04/06/2026              CLOUDROAST SOFTWARE                                                                                            £58.80
+ 06/06/2026              ROYAL MAIL ONLINE                                                                                            £142.00
+ 07/06/2026              BRIXTON BARISTA CO                                                                                             £76.80
+
+ 08/06/2026              LAMBETH DAIRY WHOLESALE                                                                                      £184.00
+ 10/06/2026              CITY VAN RENTAL                                                                                              £162.00
+ 11/06/2026              PAYLOOM SOFTWARE                                                                                               £36.00
+ 12/06/2026              ROYAL MAIL ONLINE                                                                                            £156.00
+ 14/06/2026              STOCKWELL HARDWARE                                                                                             £49.20
+ 15/06/2026              LAMBETH DAIRY WHOLESALE                                                                                      £172.00
+ 16/06/2026              CITY VAN RENTAL                                                                                              £148.80
+
+
+ NOTES
+
+ Full balance of £1,488.00 will be collected by Direct Debit from Thameside Bank 12-34-56 / 12345678 on 06/07/2026 (reference: THAMESIDE CARD
+ SERVICES).
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                                                   Page 1 of 1
+

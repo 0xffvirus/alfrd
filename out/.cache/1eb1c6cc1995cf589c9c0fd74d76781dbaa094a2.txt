@@ -1,0 +1,30 @@
+ Pixelframe Design Tools               RECEIPT
+ Card Receipt (****3456)               Number                 RCPT-018
+ Date: 09/09/2026
+                                       Date                 09/09/2026
+
+
+ BILL TO                               ACCOUNT REFERENCE
+
+ Marram & Moth Ltd                     Document: RCPT-018
+ 3 Fort Lane, Margate CT9 1VC          Issued: 09/09/2026
+
+
+
+ Item                                                          Net (£)
+
+ Pixelframe Colour Suite Monthly                                £24.00
+
+
+
+                                       Net                      £24.00
+
+                                       VAT                       £4.80
+
+                                       Total Paid              £28.80
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                         Page 1 of 1
+

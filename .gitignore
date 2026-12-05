@@ -4,7 +4,5 @@
 __pycache__/
 
 # The Keane & Keith pack (large, includes the answer key) and run output (model cache, decisions)
-pack
-out/
 inbox/
 unified/data/

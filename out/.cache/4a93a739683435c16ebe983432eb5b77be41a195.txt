@@ -1,0 +1,34 @@
+  Jordan Lee Motion                                                        INVOICE
+  Freelance Motion Designer                                                Number                             JL-2026-084
+  Flat 12, 40 Jersey Street, Manchester M4 6CI
+                                                                           Date                                27/11/2026
+  Email: jordan@jordanlee.test | Mobile: 07700 900526
+                                                                           Due Date                            27/12/2026
+                                                                           Terms                              Net 30 days
+                                                                           Currency                                     GBP
+
+
+ BILL TO                                                                   PAYMENT DETAILS
+
+ Shoreditch Frame Co                                                       Bank: Foundry Bank | Account Name: Jordan Lee
+ 18 Redchurch Mews, London, E2 7MO                                         Sort Code: 12-34-61 | Account Number: 67812345
+ Accounts: invoices@shoreditchframe.test                                   Payment Reference: JL-2026-084 | Terms: Net 30
+                                                                           days (Due 27/12/2026)
+
+
+
+ Description                                                               Qty            Rate (GBP)          Amount (GBP)
+
+ Final campaign cutdowns and London review edits                             1              £750.00                £750.00
+
+
+ NOTES & STATUTORY DECLARATIONS                                            Subtotal                                £750.00
+ Jordan Lee is not VAT-registered. No UK VAT is charged on this invoice.   VAT                                       £0.00
+
+                                                                           Total Due                              £750.00
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                                Page 1 of 1
+

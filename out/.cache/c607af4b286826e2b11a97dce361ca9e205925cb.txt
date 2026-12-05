@@ -1,0 +1,149 @@
+ Keane & Keith - Chartered Accountants (since 1998)
+ Working Papers Q2: Marram & Moth Ltd | 1 June to 31 August 2026
+ Prepared by Tom Harlow (01/10/2026) | Reviewed by Fiona Keane (02/10/2026) | Status: Closed
+
+
+
+ W1 Bank Reconciliation Summary (Thameside Bank 12-34-57 / 23456781)
+ Month                                      Opening                 Closing Statement                      Ledger 1200                   Variance
+
+ 2026-06                               £24,850.00                       £29,233.53                       £29,233.53                        £0.00
+
+ 2026-07                               £29,233.53                       £31,274.38                       £31,274.38                        £0.00
+
+ 2026-08                               £31,274.38                       £40,596.25                       £40,596.25                        £0.00
+
+
+
+ W4 VAT Return (Period 26A2: 01/06/2026 - 31/08/2026)
+ Box                 Description                                                                                                          Amount
+
+ Box 1               VAT due on sales, PVA imports and reverse charge                                                               £10,223.90
+
+ Box 2               VAT due on acquisitions                                                                                               £0.00
+
+ Box 3               Total VAT due                                                                                                  £10,223.90
+
+ Box 4               VAT reclaimed on purchases, PVA imports and reverse charge                                                      £4,198.70
+
+ Box 5               Net VAT payable to HMRC (DD 12/10/2026)                                                                         £6,025.20
+
+ Box 6               Total sales ex VAT incl. reverse charge (whole pounds)                                                             £41,139
+
+ Box 7               Total purchases ex VAT incl. imports & RC (whole pounds)                                                           £21,035
+
+ Box 8 / 9           EU supplies / acquisitions                                                                                         £0 / £0
+
+
+
+ W5 Queries (12 Loose Ends: 9 Cleared by Tom, 3 Asked Ellie 26 Aug)
+ Q01 (04/06/2026, Tom (from data)): Shopify payout on 4 Jun did not equal 1 Jun orders total -> Cleared via payouts_export_1.csv &
+ payment_transactions_export_1.csv (3-working-day settlement net of 2.0%+25p fees).
+ Q02 (29/06/2026, Tom (from data)): Lino Baltic EUR wire GBP debit exceeded HMRC June rate booking -> Cleared as bank FX spread (7902) + GBP
+ 9.50 Thameside international transfer fee (7901).
+ Q03 (23/06/2026, Tom (from data)): Etsy Regulatory Operating Fee rate increased mid-June -> Verified Etsy UK published rate change from 0.32%
+ to 0.48% effective 22 June 2026.
+ Q04 (02/07/2026, Tom (from data)): No VAT charged on Etsy June monthly VAT invoice PDF -> Cleared: Etsy Ireland UC applies 0% reverse charge
+ with UK VRN on file; self-accounted 20% in Boxes 1, 4, 6 & 7.
+ Q05 (09/07/2026, Tom (from data)): Zero customs duty on Olaria Atlantica Lisbon ceramics MRN 26GB07082910002002 -> Cleared: EU-UK TCA
+ Statement on Origin on OA-2026-088/089 (CDS DE 2/3 U110, pref 300 = 0.00% duty).
+ Q06 (16/07/2026, Tom (from data)): Shopify customer refund showed GBP 0.00 processing fee returned -> Cleared: Shopify Payments UK retains
+ original card processing fee on refunds.
+ Q07 (06/08/2026, Tom (from data)): Zero VAT on Shopify Basic GBP 25.00 monthly plan bill -> Cleared: Shopify International Ltd (Ireland) 0%
+ reverse charge; self-accounted GBP 5.00 in Boxes 1 & 4.
+ Q08 (17/08/2026, Tom (from data)): Lino Baltic shipment 26GB08153340003003 cleared Saturday 15 Aug -> Cleared: matched to HMRC August
+ Postponed VAT Statement PVA_Statement_2026-08.pdf.
+ Q09 (31/08/2026, Tom (from data)): Expected Monday 31 Aug Etsy weekly deposit absent from August bank CSV -> Cleared: 31 Aug was UK
+ Summer Bank Holiday; deposit rolled to Tuesday 1 Sep (sits in 1222 Etsy Clearing at 31 Aug).
+ Q10 (26/08/2026, WhatsApp to Ellie (1 of 3)): Etsy payout on 6 July was GBP 12.40 short (6.5% transaction fee on GBP 190.77 order #3841290412
+ charged twice in June) -> Ellie confirmed she spotted it and raised Etsy Ticket #ET-774102; booked GBP 12.40 receivable to 1105 pending credit.
+ Q11 (26/08/2026, WhatsApp to Ellie (2 of 3)): Inkwell Print Studio 18 August delivery note DN-IWP-0818 had no invoice -> Ellie chased Inkwell;
+ invoice IWP-2026-084 dated 31/08/2026 arrived 01/09/2026 (GBP 1,185 + GBP 237 VAT); accrued in Q2, paid Sep.
+ Q12 (26/08/2026, WhatsApp to Ellie (3 of 3)): GBP 89.00 debit card payment to STUDIO SUPPLIES on 22 August: stock or personal? -> Ellie
+ confirmed archival craft mounts and kraft packing tape for print stock; receipt received; booked to 5010 (GBP 74.17 + GBP 14.83 VAT).
+
+ 1. Etsy monthly CSVs still arrive with a UTF-8 BOM and double-hyphens for blank cells; our importer handles both without complaining.
+ 2. Office printer jammed on page 2 of the August PVA statement. Left it to reflect on its life choices and kept the PDF copy.
+ 3. Etsy Regulatory Operating Fee rose from 0.32% to 0.48% on 22 June 2026; checked against Etsy UK fee schedule.
+ 4. Twelve loose ends reduced to one tidy three-point WhatsApp message on 26 August; Ellie replied within the hour (with two apologies for writing
+ an essay).
+ 5. Closing bank balance at 31 August 2026 reconciles to Thameside Bank statement to the penny; Monday 31 August bank holiday pushes late-Aug
+ Etsy payout into 1 September.
+ 6. Q2 VAT return 26A2 submitted 2 October 2026; HMRC Direct Debit collects Monday 12 October 2026.
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                                                     Page 1 of 2
+ W7 Trial Balance as at 31 August 2026 (Opening Position for 1 September 2026)
+ Code              Account                                                         Debit         Credit
+
+ 0020              Plant and Machinery - Cost                              £4,200.00
+
+ 0021              Plant and Machinery - Depreciation                                       £3,710.00
+
+ 0030              Office and Computer Equipment - Cost                    £3,600.00
+
+ 0031              Office and Computer Equipment - Depreciation                             £1,860.00
+
+ 1001              Stock and Inventory                                    £12,840.00
+
+ 1105              Other Debtors and Agent Balances                              £12.40
+
+ 1200              Current Bank Account                                   £40,596.25
+
+ 1221              Shopify Payments Clearing Account                       £2,170.35
+
+ 1222              Etsy Clearing Account                                   £1,155.51
+
+ 2100              Trade Creditors                                                          £5,336.73
+
+ 2202              VAT Liability Control                                                    £6,025.20
+
+ 2250              Corporation Tax Control                                                  £3,428.55
+
+ 2320              Director's Loan Account                                                 £10,800.00
+
+ 3000              Ordinary Share Capital                                                     £100.00
+
+ 3100              Owner's Capital / Retained Earnings                                     £15,969.05
+
+ 4000              Sales - Standard Rated (20%)                                            £38,670.79
+
+ 4090              Sales Returns, Refunds and Chargebacks                    £423.10
+
+ 5001              Cost of Goods Purchased - Standard Rated                £3,345.00
+
+ 5002              Imported Stock Purchases                                £9,137.95
+
+ 5010              Packaging and Labels                                    £1,010.17
+
+ 5020              Freight, Customs Duty and Couriers                      £3,285.00
+
+ 5030              Opening / Closing Stock Adjustment                                         £660.00
+
+ 6100              Platform and Payment Processing Fees                    £2,513.27
+
+ 6200              Advertising and Marketing                                 £303.06
+
+ 7400              Travel and Subsistence                                        £41.80
+
+ 7500              Software, Telephone and IT                                £261.00
+
+ 7650              Accountancy and Professional Fees                       £1,020.00
+
+ 7700              Stationery and General Office Expenses                    £118.00
+
+ 7901              Bank Charges and International Payment Fees                   £44.50
+
+ 7902              Foreign Exchange Gains and Losses                             £92.96
+
+ 8000              Depreciation Charge                                       £390.00
+
+                   TOTAL                                                  £86,560.32       £86,560.32
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                          Page 2 of 2
+

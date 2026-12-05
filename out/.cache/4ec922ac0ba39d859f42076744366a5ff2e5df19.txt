@@ -1,0 +1,31 @@
+  City Van Rental                                   VAT RECEIPT
+  UK Retail & Trade Supply                          Number                            CD-0110
+  Receipt Ref: CD-0110
+                                                    Date                           19/11/2026
+                                                    Paid By                   Card ending 5678
+
+
+ BILL TO                                            ACCOUNT REFERENCE
+
+ Larkhall Coffee Roasters Ltd                       Document: CD-0110
+ Arch 7, Mordaunt Yard, London SW9 7CK              Issued: 19/11/2026
+
+
+
+ Item                                    VAT Rate          Net             VAT            Total
+
+ Expo Equipment Transport Van                20%      £95.00             £19.00        £114.00
+
+
+
+                                                    Net                                 £95.00
+
+                                                    VAT                                 £19.00
+
+                                                    Paid                               £114.00
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                   Page 1 of 1
+

@@ -1,0 +1,32 @@
+  Midland Express Rail                                                       RAIL RECEIPT
+  E-Ticket Booking Receipt | Email: tickets@midlandexpressrail.test          Number                            MER-62518
+                                                                             Date                             14/10/2026
+                                                                             Passenger                        Jordan Lee
+                                                                             Payment               Debit Card ending 4567
+
+
+ BILL TO                                                                     ACCOUNT REFERENCE
+
+ Jordan Lee                                                                  Document: MER-62518
+ Flat 12, 40 Jersey Street, Manchester M4 6CI                                Issued: 14/10/2026
+
+
+
+ Journey                                                                 Class                VAT (0%)             Fare (£)
+
+ Manchester Piccadilly to London Euston (Return) - Shoreditch Frame Co   Standard                   0.00            96.40
+ Phase 2
+
+
+
+                                                                             UK Rail Fare (Zero-Rated
+                                                                                                                   £96.40
+                                                                             0% VAT)
+
+                                                                             Total Paid                           £96.40
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                              Page 1 of 1
+

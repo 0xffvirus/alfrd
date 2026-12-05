@@ -1,0 +1,31 @@
+  Office Depot Direct                               VAT RECEIPT
+  UK Retail & Trade Supply                          Number                            CD-0064
+  Receipt Ref: CD-0064
+                                                    Date                           18/09/2026
+                                                    Paid By                   Card ending 5678
+
+
+ BILL TO                                            ACCOUNT REFERENCE
+
+ Larkhall Coffee Roasters Ltd                       Document: CD-0064
+ Arch 7, Mordaunt Yard, London SW9 7CK              Issued: 18/09/2026
+
+
+
+ Item                                    VAT Rate          Net             VAT            Total
+
+ A4 Paper, Toner Cartridge & Folders         20%      £72.00             £14.40         £86.40
+
+
+
+                                                    Net                                 £72.00
+
+                                                    VAT                                 £14.40
+
+                                                    Paid                               £86.40
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                   Page 1 of 1
+

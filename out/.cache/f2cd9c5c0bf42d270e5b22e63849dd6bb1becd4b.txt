@@ -1,0 +1,34 @@
+  Jordan Lee Motion                                                        INVOICE
+  Freelance Motion Designer                                                Number                              JL-2026-081
+  Flat 12, 40 Jersey Street, Manchester M4 6CI
+                                                                           Date                                 20/11/2026
+  Email: jordan@jordanlee.test | Mobile: 07700 900526
+                                                                           Due Date                             04/12/2026
+                                                                           Terms                               Net 14 days
+                                                                           Currency                                         GBP
+
+
+ BILL TO                                                                   PAYMENT DETAILS
+
+ Canal Street Publishing                                                   Bank: Foundry Bank | Account Name: Jordan Lee
+ 33 Dale Wharf, Manchester, M1 4VK                                         Sort Code: 12-34-61 | Account Number: 67812345
+ Accounts: accounts@canalstreetpub.test                                    Payment Reference: JL-2026-081 | Terms: Net 14
+                                                                           days (Due 04/12/2026)
+
+
+
+ Description                                                               Qty            Rate (GBP)           Amount (GBP)
+
+ December bookshop display loops                                             1              £650.00                 £650.00
+
+
+ NOTES & STATUTORY DECLARATIONS                                            Subtotal                                 £650.00
+ Jordan Lee is not VAT-registered. No UK VAT is charged on this invoice.   VAT                                        £0.00
+
+                                                                           Total Due                               £650.00
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                                 Page 1 of 1
+

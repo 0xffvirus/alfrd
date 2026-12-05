@@ -1,0 +1,30 @@
+ Cloudmail Campaigns                   RECEIPT
+ Card Receipt (****3456)               Number                 RCPT-033
+ Date: 06/11/2026
+                                       Date                 06/11/2026
+
+
+ BILL TO                               ACCOUNT REFERENCE
+
+ Marram & Moth Ltd                     Document: RCPT-033
+ 3 Fort Lane, Margate CT9 1VC          Issued: 06/11/2026
+
+
+
+ Item                                                          Net (£)
+
+ Cloudmail Pro Monthly Plan                                     £38.00
+
+
+
+                                       Net                      £38.00
+
+                                       VAT                       £7.60
+
+                                       Total Paid              £45.60
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                         Page 1 of 1
+

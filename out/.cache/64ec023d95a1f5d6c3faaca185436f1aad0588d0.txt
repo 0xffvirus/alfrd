@@ -1,0 +1,31 @@
+  Cloudroast Software                                VAT RECEIPT
+  UK Retail & Trade Supply                           Number                           CD-0047
+  Receipt Ref: CD-0047
+                                                     Date                          01/09/2026
+                                                     Paid By                  Card ending 5678
+
+
+ BILL TO                                             ACCOUNT REFERENCE
+
+ Larkhall Coffee Roasters Ltd                        Document: CD-0047
+ Arch 7, Mordaunt Yard, London SW9 7CK               Issued: 01/09/2026
+
+
+
+ Item                                     VAT Rate          Net            VAT            Total
+
+ Roasting Profile Software Monthly Plan       20%      £49.00             £9.80         £58.80
+
+
+
+                                                     Net                                £49.00
+
+                                                     VAT                                 £9.80
+
+                                                     Paid                              £58.80
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                   Page 1 of 1
+

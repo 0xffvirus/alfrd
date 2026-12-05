@@ -1,0 +1,30 @@
+ Margate Stationery Co                 RECEIPT
+ Card Receipt (****3456)               Number                 RCPT-029
+ Date: 22/10/2026
+                                       Date                 22/10/2026
+
+
+ BILL TO                               ACCOUNT REFERENCE
+
+ Marram & Moth Ltd                     Document: RCPT-029
+ 3 Fort Lane, Margate CT9 1VC          Issued: 22/10/2026
+
+
+
+ Item                                                          Net (£)
+
+ Thank-you postcards (500 print)                                £35.00
+
+
+
+                                       Net                      £35.00
+
+                                       VAT                       £7.00
+
+                                       Total Paid              £42.00
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                         Page 1 of 1
+

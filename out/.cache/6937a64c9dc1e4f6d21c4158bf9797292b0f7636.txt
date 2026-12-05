@@ -1,0 +1,32 @@
+  Midland Express Rail                                                         RAIL RECEIPT
+  E-Ticket Booking Receipt | Email: tickets@midlandexpressrail.test            Number                            MER-63109
+                                                                               Date                             27/10/2026
+                                                                               Passenger                        Jordan Lee
+                                                                               Payment               Debit Card ending 4567
+
+
+ BILL TO                                                                       ACCOUNT REFERENCE
+
+ Jordan Lee                                                                    Document: MER-63109
+ Flat 12, 40 Jersey Street, Manchester M4 6CI                                  Issued: 27/10/2026
+
+
+
+ Journey                                                                   Class                VAT (0%)             Fare (£)
+
+ Manchester Piccadilly to London Euston (Advance Return) - client studio   Standard                   0.00            78.50
+ session
+
+
+
+                                                                               UK Rail Fare (Zero-Rated
+                                                                                                                     £78.50
+                                                                               0% VAT)
+
+                                                                               Total Paid                           £78.50
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                                Page 1 of 1
+

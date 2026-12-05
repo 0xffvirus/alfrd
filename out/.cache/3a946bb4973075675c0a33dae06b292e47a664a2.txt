@@ -1,0 +1,30 @@
+ Margate Makers Market                  RECEIPT
+ Card Receipt (****3456)                Number                 RCPT-022
+ Date: 26/09/2026
+                                        Date                 26/09/2026
+
+
+ BILL TO                                ACCOUNT REFERENCE
+
+ Marram & Moth Ltd                      Document: RCPT-022
+ 3 Fort Lane, Margate CT9 1VC           Issued: 26/09/2026
+
+
+
+ Item                                                           Net (£)
+
+ Saturday Stall Pitch Fee 26 Sep 2026                            £65.00
+
+
+
+                                        Net                      £65.00
+
+                                        VAT                       £0.00
+
+                                        Total Paid              £65.00
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                          Page 1 of 1
+

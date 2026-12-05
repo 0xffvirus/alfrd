@@ -1,0 +1,30 @@
+ Fort Lane Hardware                       RECEIPT
+ Card Receipt (****3456)                  Number                 RCPT-039
+ Date: 26/11/2026
+                                          Date                 26/11/2026
+
+
+ BILL TO                                  ACCOUNT REFERENCE
+
+ Marram & Moth Ltd                        Document: RCPT-039
+ 3 Fort Lane, Margate CT9 1VC             Issued: 26/11/2026
+
+
+
+ Item                                                             Net (£)
+
+ Heavy-duty tape dispensers x2 & blades                            £26.00
+
+
+
+                                          Net                      £26.00
+
+                                          VAT                       £5.20
+
+                                          Total Paid              £31.20
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                            Page 1 of 1
+

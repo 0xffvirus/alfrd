@@ -1,0 +1,44 @@
+ Pennine Workstation Systems                                                        VAT INVOICE
+ Unit 8, Trafford Park Yard, Manchester, M17 4KC                                    Number                           PWS-4418
+ Tel: 0161 496 0713 | Email: orders@pennineworkstations.test | VAT Reg:
+                                                                                    Date                           09/10/2026
+ GB901974311
+                                                                                    Payment
+                                                                                                        Debit Card ending 4567
+                                                                                    Method
+
+                                                                                    Status                       PAID IN FULL
+
+
+ BILL TO                                                                            ACCOUNT REFERENCE
+
+ Jordan Lee                                                                         Document: PWS-4418
+ Flat 12, 40 Jersey Street, Manchester M4 6CI                                       Issued: 09/10/2026
+ Email: jordan@jordanlee.test
+
+
+
+ Description                                                        Qty         Unit Net (£)       VAT (20%)          Total (£)
+
+ Pennine ProRender M4 Workstation Tower (64GB RAM,                     1          1,650.00            330.00          1,980.00
+ Dual GPU)
+
+ Pennine 32-inch 4K Colour-Calibrated Reference Monitor                1             350.00            70.00            420.00
+
+
+
+ VAT SUMMARY                                                                        Net Subtotal                     £2,000.00
+ VAT Rate                              Net (£)      VAT (£)         Gross (£)       VAT (20%)                          £400.00
+ Standard 20%                    2,000.00            400.00         2,400.00
+                                                                                    Total Paid                      £2,400.00
+
+ NOTES & STATUTORY DECLARATIONS
+
+ 3-year studio hardware warranty included. Paid by Foundry Bank debit card
+ ending 4567 on 09/10/2026.
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                                  Page 1 of 1
+

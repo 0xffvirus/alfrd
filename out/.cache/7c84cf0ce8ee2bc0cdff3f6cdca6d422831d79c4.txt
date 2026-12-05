@@ -1,0 +1,55 @@
+  Thameside Card Services                                                                  BUSINESS CARD STATEMENT
+  Business Credit Card Division, 22 Lombard Terrace, London EC3V 4KM                                                          21/10/2026 to
+                                                                                           Period
+  Tel: 020 7946 0900                                                                                                             20/11/2026
+                                                                                                                            Maya Fernandes
+                                                                                           Cardholder                     (Larkhall Coffee
+                                                                                                                             Roasters Ltd)
+                                                                                           Card Ending                                    5678
+                                                                                           Account Ref                        TCS-9041-5678
+
+
+ OPENING BALANCE                       PAYMENTS RECEIVED                 NEW SPEND                            CLOSING BALANCE
+
+ £3,185.19                             £3,185.19                         £3,343.59                            £3,343.59
+
+
+ Date                    Merchant / Description                                                                                         Amount
+
+ 05/11/2026              DIRECT DEBIT PAYMENT - THANK YOU                                                                         -£3,185.19
+ 01/11/2026              CLOUDROAST SOFTWARE                                                                                            £58.80
+ 02/11/2026              LAMBETH DAIRY WHOLESALE                                                                                      £264.00
+ 03/11/2026              PAYLOOM SOFTWARE                                                                                               £36.00
+ 04/11/2026              EXPO EVENTS LONDON                                                                                           £360.00
+ 05/11/2026              SOUTH LONDON PACKAGING                                                                                       £246.00
+ 06/11/2026              STREAMBOX MEDIA                                                                                                £10.99
+ 07/11/2026              CITY VAN RENTAL                                                                                              £174.00
+ 08/11/2026              CLAPHAM BARBELL CLUB                                                                                           £42.00
+ 09/11/2026              ROYAL MAIL ONLINE                                                                                            £252.00
+ 10/11/2026              LAMBETH DAIRY WHOLESALE                                                                                      £278.00
+ 11/11/2026              WANDSWORTH BANNER PRINT                                                                                      £144.00
+ 12/11/2026              BRIXTON BARISTA SUPPLY                                                                                       £108.00
+ 13/11/2026              OVAL OFFICE SUPPLIES                                                                                           £51.60
+ 14/11/2026              CITY VAN RENTAL                                                                                              £174.00
+ 15/11/2026              LAMBETH DAIRY WHOLESALE                                                                                      £212.00
+ 16/11/2026              ROYAL MAIL ONLINE                                                                                            £268.00
+ 17/11/2026              PETROL STATION STOCKWELL                                                                                       £86.40
+ 18/11/2026              SOUTH LONDON PRINT HUB                                                                                         £92.40
+ 19/11/2026              VAUXHALL CAFE WHOLESALE                                                                                        £39.60
+
+ 19/11/2026              CITY VAN RENTAL                                                                                              £114.00
+ 20/11/2026              WEBFLOW HOSTING UK                                                                                             £46.80
+
+ 20/11/2026              ROYAL MAIL ONLINE                                                                                            £285.00
+
+
+ NOTES
+
+ Full balance of £3,343.59 will be collected by Direct Debit from Thameside Bank 12-34-56 / 12345678 on 07/12/2026 (reference: THAMESIDE CARD
+ SERVICES).
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                                                   Page 1 of 1
+

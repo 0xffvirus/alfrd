@@ -1,0 +1,31 @@
+  Royal Mail Online                                 RECEIPT
+  UK Retail & Trade Supply                          Number                           CD-0067
+  Receipt Ref: CD-0067
+                                                    Date                          20/09/2026
+                                                    Paid By                  Card ending 5678
+
+
+ BILL TO                                            ACCOUNT REFERENCE
+
+ Larkhall Coffee Roasters Ltd                       Document: CD-0067
+ Arch 7, Mordaunt Yard, London SW9 7CK              Issued: 20/09/2026
+
+
+
+ Item                                    VAT Rate          Net            VAT            Total
+
+ Tracked 48 Parcel Labels                     0%     £186.00             £0.00        £186.00
+
+
+
+                                                    Net                               £186.00
+
+                                                    VAT                                 £0.00
+
+                                                    Paid                             £186.00
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                  Page 1 of 1
+

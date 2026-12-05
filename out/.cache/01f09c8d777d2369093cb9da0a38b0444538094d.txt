@@ -1,0 +1,31 @@
+  Payloom Software                                  VAT RECEIPT
+  UK Retail & Trade Supply                          Number                           CD-0071
+  Receipt Ref: CD-0071
+                                                    Date                          03/10/2026
+                                                    Paid By                  Card ending 5678
+
+
+ BILL TO                                            ACCOUNT REFERENCE
+
+ Larkhall Coffee Roasters Ltd                       Document: CD-0071
+ Arch 7, Mordaunt Yard, London SW9 7CK              Issued: 03/10/2026
+
+
+
+ Item                                    VAT Rate          Net            VAT            Total
+
+ Monthly Payroll Software Subscription       20%      £30.00             £6.00         £36.00
+
+
+
+                                                    Net                                £30.00
+
+                                                    VAT                                 £6.00
+
+                                                    Paid                              £36.00
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                  Page 1 of 1
+

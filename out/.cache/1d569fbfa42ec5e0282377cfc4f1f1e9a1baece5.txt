@@ -1,0 +1,32 @@
+  Splinecraft Assets Studio                                            RECEIPT
+  Digital Billing Receipt | Support: billing@splinecraftassets.test    Number                             SPL-4460
+                                                                       Date                             23/09/2026
+                                                                       Currency                                 USD
+                                                                                            Creekway FX USD Card -
+                                                                       Payment
+                                                                                                              Paid
+
+
+ BILL TO                                                               ACCOUNT REFERENCE
+
+ Jordan Lee                                                            Document: SPL-4460
+ Flat 12, 40 Jersey Street, Manchester M4 6CI                          Issued: 23/09/2026
+ Email: jordan@jordanlee.test
+
+
+
+ Item                                                                                     Qty          Amount (USD)
+
+ SPLINECRAFT ASSETS (SPL-4460)                                                              1               $34.00
+
+
+ NOTES & STATUTORY DECLARATIONS                                        Subtotal                             $34.00
+ Billed in US Dollars via Creekway FX USD account (CW-USD-90014822).   Tax                                   $0.00
+
+                                                                       Total Paid (USD)                     $34.00
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                        Page 1 of 1
+

@@ -1,0 +1,155 @@
+ Keane & Keith - Chartered Accountants (since 1998)
+ Working Papers Q2: Larkhall Coffee Roasters Ltd | 1 June to 31 August 2026
+ Prepared by Tom Harlow (01/10/2026) | Reviewed by Fiona Keane (02/10/2026) | Status: Closed
+
+
+
+ W1 Bank Reconciliation Summary
+ Month                                        Opening                  Closing Statement                        Ledger 1200                     Variance
+
+ 2026-06                                  £4,360.66                          £8,017.43                          £8,017.43                         £0.00
+
+ 2026-07                                  £8,017.43                         £21,883.09                         £21,883.09                         £0.00
+
+ 2026-08                                £21,883.09                          £30,078.71                         £30,078.71                         £0.00
+
+
+
+ W4 VAT Return (Period 26A2: 01/06/2026 - 31/08/2026)
+ Box                  Description                                                                                                                Amount
+
+ Box 1                VAT due on sales and other outputs                                                                                    £3,436.27
+
+ Box 2                VAT due on acquisitions                                                                                                     £0.00
+
+ Box 3                Total VAT due                                                                                                         £3,436.27
+
+ Box 4                VAT reclaimed on purchases                                                                                            £1,904.10
+
+ Box 5                Net VAT to pay HMRC (collected DD 12/10/2026)                                                                         £1,532.17
+
+ Box 6                Total sales ex VAT (whole pounds)                                                                                       £104,679
+
+ Box 7                Total purchases ex VAT (whole pounds)                                                                                    £63,187
+
+ Box 8 / 9            EU supplies / acquisitions                                                                                               £0 / £0
+
+
+
+ W5 Queries & W8 Notes
+ Q1 (17/08/2026): GBP 250.00 FPO to M FERNANDES on 14/08/2026 (no ref) -> Maya confirmed reimbursement for thermal label printer bought on
+ personal card 19/07/2026 (receipt photo IMG_4398.jpg). Booked Dr 0030 £208.33, Dr 2201 £41.67, Cr 2320 £250.00; payment Dr 2320 / Cr 1200.
+ Q2 (01/10/2026): Stripe payout 03/07/2026 (£1,838.60) vs gross sales -> Verified rows 2-40 of payout_reconciliation_2026-07.csv: 38 charges
+ £1,920.00 - £45.00 refund (30 Jun) - £36.40 fees = £1,838.60.
+ Q3 (01/10/2026): TillPoint Tax column blank across Jun-Aug market exports -> Split card sales by Category (Hot Drinks 20% VAT = 1/6; Coffee
+ Beans 0%) and applied same card ratio to weekly cash tin totals.
+ Q4 (01/10/2026): Sat 29 Aug market settlement missing from Aug bank -> Monday 31 Aug was England & Wales Summer Bank Holiday; TillPoint
+ card settlement and cash deposit cleared on Tue 01/09/2026. Held in 1223 & 1210 at 31 Aug.
+ Q5 (02/10/2026): Halfmoon export invoices USD to GBP conversion -> Converted at HMRC monthly rates (Jun 1.3399, Jul 1.3404, Aug 1.3367);
+ realised FX differences posted to 7902 and £7.00 wire fees to 7901.
+
+ 1. Pilgrim's remittances remain works of fiction.
+ 2. Office printer jammed twice while printing the August bank reconciliations; replaced tray rollers (again).
+ 3. TillPoint still has VAT turned off in the app; split Hot Drinks vs Coffee Beans manually from Item Details export and applied card ratio to cash tin.
+ 4. Saturday 29 August market takings cross the 31 August bank holiday into 1 September; clearing accounts 1223 and 1210 reconcile cleanly.
+ 5. Employment Allowance GBP 10,500 fully absorbs monthly Employer NI for Joel Mensah and Ana Sousa.
+ 6. All Q2 queries cleared and VAT return 26A2 submitted to HMRC on 5 October 2026.
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                                                                            Page 1 of 2
+ W7 Trial Balance as at 31 August 2026
+ Code              Account                                               Debit          Credit
+
+ 0020              Plant and Machinery - Cost                      £43,200.00
+
+ 0021              Plant and Machinery - Depreciation                             £24,560.00
+
+ 0030              Office and Computer Equipment - Cost             £3,208.33
+
+ 0031              Office and Computer Equipment - Depreciation                    £1,200.00
+
+ 1001              Stock and Inventory                              £6,850.00
+
+ 1100              Trade Debtors                                   £24,808.64
+
+ 1103              Prepayments                                        £140.00
+
+ 1200              Current Bank Account                            £30,078.71
+
+ 1205              Business Credit Card                                            £1,488.00
+
+ 1210              Cash Float and Petty Cash                          £503.00
+
+ 1220              Stripe Clearing Account                          £1,000.50
+
+ 1223              Card Reader (TillPoint) Clearing Account           £695.41
+
+ 2100              Trade Creditors                                                £23,607.64
+
+ 2202              VAT Liability Control                                           £1,532.17
+
+ 2210              PAYE and National Insurance Control                               £673.12
+
+ 2300              Business Loan                                                  £17,371.23
+
+ 2320              Director's Loan Account                                           £850.00
+
+ 3000              Ordinary Share Capital                                            £100.00
+
+ 3100              Owner's Capital / Retained Earnings                            £13,884.12
+
+ 4000              Sales - Standard Rated (20%)                                   £15,471.24
+
+ 4001              Sales - Zero Rated (0%)                                        £78,804.79
+
+ 4002              Sales - Export / Outside Scope of UK VAT                        £8,737.97
+
+ 4010              Equipment Rental Income                                         £1,710.00
+
+ 4090              Sales Returns, Refunds and Chargebacks              £45.00
+
+ 5000              Cost of Goods Purchased - Zero Rated            £42,619.61
+
+ 5001              Cost of Goods Purchased - Standard Rated         £1,572.00
+
+ 5010              Packaging and Labels                             £3,978.00
+
+ 5020              Freight, Customs Duty and Couriers               £2,224.50
+
+ 6100              Platform and Payment Processing Fees               £622.58
+
+ 7000              Gross Wages and Salaries                        £13,500.00
+
+ 7100              Rent and Workspace                               £7,185.00
+
+ 7200              Electricity, Gas and Utilities                     £930.00
+
+ 7300              Motor Expenses and Fuel                            £948.00
+
+ 7500              Software, Telephone and IT                         £237.00
+
+ 7600              Insurance                                          £420.00
+
+ 7630              Equipment Repairs and Servicing                    £855.00
+
+ 7650              Accountancy and Professional Fees                £1,140.00
+
+ 7700              Stationery and General Office Expenses             £564.16
+
+ 7901              Bank Charges and International Payment Fees        £103.50
+
+ 7902              Foreign Exchange Gains and Losses                  £511.01
+
+ 7905              Loan and Finance Interest                          £340.33
+
+ 8000              Depreciation Charge                              £1,710.00
+
+                   TOTAL                                          £189,990.28    £189,990.28
+
+
+
+
+Synthetic data, Alfrd Hackathon 2026                                                 Page 2 of 2
+
